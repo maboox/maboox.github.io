@@ -1,32 +1,2272 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maboox AI Projects</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      text-align: center;
-      padding: 80px 20px;
-    }
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maboox · Koi CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Site settings: config.js (made with admin.html) overrides the defaults below. -->
+    <script src="config.js"></script>
+    <script>
+      /* ================================================================
+         DEFAULT SETTINGS. Every tunable value of the page lives here.
+         config.js (window.SITE_CONFIG) is deep-merged over these; arrays
+         replace arrays. If config.js is missing, these defaults are used.
+         ================================================================ */
+      window.SITE_DEFAULTS = {
+        "meta": {
+          "title": "Maboox · Koi CV",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        "texts": {
+          "nav": [
+            {
+              "label": "Work",
+              "target": "work"
+            },
+            {
+              "label": "About",
+              "target": "about"
+            },
+            {
+              "label": "Contact",
+              "target": "contact"
+            }
+          ],
+          "kicker": "CG artist · Motion designer · AI tinkerer · Professional rabbit-hole diver",
+          "headline": "All it takes is a drop of",
+          "headlineHighlight": "Maboox.",
+          "sub": "I used to make pixels move. Now I make ideas move: apps, webs, AI things, and the occasional thing nobody asked for but everyone needed.",
+          "buttons": [
+            {
+              "label": "See the work",
+              "href": "#work"
+            },
+            {
+              "label": "Say hello",
+              "href": "#contact"
+            }
+          ],
+          "hint": "Go on, poke the fish. He's used to it.",
+          "scrollLabel": "Scroll to swim",
+          "work": {
+            "eyebrow": "01 · Work",
+            "heading": "Selected drops",
+            "sub": "Some of these are real. Some are placeholders pretending really hard."
+          },
+          "about": {
+            "eyebrow": "02 · About",
+            "heading": "A drop of backstory",
+            "sub": "",
+            "paragraph": "Started in CG and motion design, lighting things that don't exist and animating things that can't move. Then AI showed up and I fell in, headfirst, no snorkel. Now I build apps, websites and AI tools, from 'what if' to 'it's live'.",
+            "timeline": [
+              "Then: CG & motion",
+              "Plot twist: AI",
+              "Now: builds whatever the idea needs"
+            ],
+            "tools": [
+              "Blender",
+              "Cinema 4D",
+              "Houdini",
+              "After Effects",
+              "Generative AI",
+              "LLMs",
+              "React",
+              "Three.js",
+              "Python",
+              "Coffee",
+              "Incredible at making you feel disappointed 😌"
+            ]
+          },
+          "contact": {
+            "eyebrow": "03 · Contact",
+            "heading": "Drop me a line",
+            "sub": "",
+            "text": "Got an idea? I'll bring it to life. Got a bad idea? I'll still hear it out.",
+            "instagramLabel": "Instagram @maboox",
+            "instagramUrl": "https://www.instagram.com/maboox",
+            "links": []
+          },
+          "footer": "© 2026 Maboox · No koi were harmed in the making of this page.",
+          "showBadge": true,
+          "ui": {
+            "openProject": "Open project: ",
+            "close": "Close · Esc",
+            "prev": "← Prev",
+            "next": "Next →",
+            "role": "Role",
+            "tools": "Tools",
+            "year": "Year",
+            "link": "Link"
+          }
+        },
+        "koi": {
+          "inkColor": "#f6f2e8",
+          "outlineColor": "#f6f2e8",
+          "washColor": "#d9462b",
+          "washAlpha": 0.11,
+          "eyeColor": "#100e0c",
+          "eyeOpacity": 0.85,
+          "opacity": 1,
+          "sizeVw": 30,
+          "minPx": 220,
+          "speed": 1,
+          "turnRate": 0.022,
+          "wanderMin": 7,
+          "wanderMax": 13,
+          "startle": true,
+          "startleStrength": 1,
+          "startleRadius": 80,
+          "trail": {
+            "enabled": true,
+            "intensity": 0.018,
+            "radius": 0.05,
+            "force": 0.08,
+            "fade": 1.8,
+            "midBody": true
+          },
+          "strokes": 3,
+          "bristleDensity": 1
+        },
+        "fluid": {
+          "enabled": true,
+          "dyeColor": "#f0f0f0",
+          "intensity": 0.1,
+          "force": 1500,
+          "radius": 0.12,
+          "curl": 12,
+          "pressure": 0.8,
+          "iterations": 16,
+          "velDissipation": 1,
+          "dyeDissipation": 2.5,
+          "clickSplatsMin": 2,
+          "clickSplatsMax": 3,
+          "simRes": 128,
+          "dyeRes": 512,
+          "dyeResMobile": 256
+        },
+        "perf": {
+          "quality": "high",
+          "lite": false,
+          "autoDowngrade": true,
+          "autoThresholdMs": 22
+        },
+        "textFx": {
+          "enabled": true,
+          "fluidPush": 0.25,
+          "maxShiftHeading": 6,
+          "maxShiftText": 3,
+          "maxRotation": 3,
+          "blurMax": 0.6,
+          "stiffness": 0.14,
+          "damping": 0.42,
+          "pushRadius": 80,
+          "pushStrength": 0.4,
+          "distortRest": 2,
+          "distortNear": 4,
+          "distortMax": 6
+        },
+        "cursor": {
+          "enabled": true,
+          "size": 38,
+          "dotSize": 8,
+          "color": "#e9fdff"
+        },
+        "bubbles": {
+          "pokeLines": [
+            "Blub.",
+            "I'm not a light bulb, I'm a fish.",
+            "Hire him, he feeds me.",
+            "Stop poking. Okay, one more.",
+            "Fun fact: I'm 100% JavaScript.",
+            "I've seen his browser tabs. Hire him.",
+            "Don't you have anything better to do?",
+            "Your friends are raising children and you're poking an innocent koi in the head.",
+            "Somewhere, a deadline is crying. Because of you.",
+            "Wow. Peak productivity.",
+            "I have a three-second memory and I'll still remember this.",
+            "Poke me again and I'm telling Maboox.",
+            "Is this your job now? Professional fish poker?",
+            "I swim in circles for free. What's your excuse?",
+            "You could be hiring him right now. Just saying.",
+            "Ow. Rude. Also, hi.",
+            "That's assault. On a fish.",
+            "I've met smarter pond algae.",
+            "You clicked a fish. Put that on your CV.",
+            "Even my bubbles have more ambition than you.",
+            "Your mom called. She's not surprised.",
+            "Imagine being out-smarted by something with a 3-second memory. Couldn't be me.",
+            "Congrats, you've unlocked: nothing.",
+            "Tap harder, maybe it'll fix your life.",
+            "I'd roll my eyes but I don't have eyelids.",
+            "Every poke goes straight into my diary. Chapter title: 'Losers'."
+          ],
+          "idleLines": [
+            "Still scrolling? Bold strategy.",
+            "I've been swimming in circles all day. Same as your career.",
+            "You've been here a while. Hire him or leave, I'm begging you.",
+            "Psst. The good stuff is in Selected Drops.",
+            "Don't mind me, just judging you silently.",
+            "This page loads faster than your decisions.",
+            "Nice cursor. Did you pick it yourself?",
+            "Your screen time report is going to be humiliating.",
+            "I'm a fish and I still have better taste than your last website.",
+            "Fun fact: you've moved your mouse 4,000 pixels and achieved nothing.",
+            "If you're reading this, your boss is behind you.",
+            "Blink twice if you need a creative technologist."
+          ],
+          "stillLine": "Hello? Did you fall asleep on the keyboard?",
+          "idleFirstDelay": 8,
+          "idleMin": 18,
+          "idleMax": 30,
+          "stillSeconds": 20,
+          "minDuration": 4.5,
+          "baseDuration": 2.5,
+          "perCharMs": 55,
+          "bg": "#060e18",
+          "bgOpacity": 0.86,
+          "textColor": "#ffffff",
+          "fontSize": 15
+        },
+        "theme": {
+          "accentHue": 190,
+          "hoverHue": 20,
+          "headingColor": "#f4fbff",
+          "bgTop": "#0b2135",
+          "bgMid": "#06111d",
+          "bgBottom": "#03070d",
+          "headingFont": "Archivo Black",
+          "bodyFont": "Geist",
+          "monoFont": "Geist Mono"
+        },
+        "projects": [
+          {
+            "title": "Tidal Lanterns",
+            "year": "2025",
+            "category": "Interactive installation",
+            "color": "#00d5ff",
+            "description": "A dark room of floating light that drifts toward visitors like curious fish.",
+            "details": [
+              "Overhead sensors track people walking through the space; hundreds of projected lanterns gather around them and scatter when they move quickly.",
+              "Built for a winter light festival and run for three weeks without a restart."
+            ],
+            "role": "Concept, code, projection",
+            "tools": [
+              "TouchDesigner",
+              "GLSL",
+              "depth cameras"
+            ],
+            "image": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "title": "Koi Pond Live",
+            "year": "2025",
+            "category": "Generative real-time piece",
+            "color": "#ff5d00",
+            "description": "A procedural koi pond that never repeats, rendered live in the browser.",
+            "details": [
+              "Every fish is grown from a few numbers: body length, spot pattern and temperament. They school, feed and sleep on a simulated day cycle.",
+              "Shown as a lobby screen and as an always-on web piece."
+            ],
+            "role": "Design and development",
+            "tools": [
+              "WebGL",
+              "Three.js",
+              "custom shaders"
+            ],
+            "image": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "title": "Ink Memory",
+            "year": "2024",
+            "category": "Brand identity",
+            "color": "#6a00ff",
+            "description": "A generative identity where every logo is a single drop of ink, frozen at a different moment.",
+            "details": [
+              "A small simulation produces the mark; each staff member's business card carries their own drop.",
+              "The system ships as a web tool the client's team uses to make new assets."
+            ],
+            "role": "Art direction, generative system",
+            "tools": [
+              "Canvas 2D",
+              "Figma",
+              "Node.js"
+            ],
+            "image": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "title": "Moonwater",
+            "year": "2023",
+            "category": "Music video visuals",
+            "color": "#0080ff",
+            "description": "Slow, glowing currents choreographed to an ambient record.",
+            "details": [
+              "Fluid visuals were played live against the track and captured in one take per scene, so every pass is slightly different.",
+              "Edited into a four-minute video for the album release."
+            ],
+            "role": "Visuals and live performance",
+            "tools": [
+              "TouchDesigner",
+              "After Effects"
+            ],
+            "image": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "title": "Shoal",
+            "year": "2023",
+            "category": "Web experience",
+            "color": "#00ffaa",
+            "description": "A scrolling story about ocean conservation, told by a shoal that follows the reader.",
+            "details": [
+              "Thousands of fish flock across the page, forming charts and words as the story unfolds.",
+              "Runs smoothly on mid-range phones through a particle system kept entirely on the GPU."
+            ],
+            "role": "Creative development",
+            "tools": [
+              "WebGL",
+              "React",
+              "GSAP"
+            ],
+            "image": "",
+            "link": "",
+            "linkLabel": ""
+          },
+          {
+            "title": "Paper Current",
+            "year": "2022",
+            "category": "Print series",
+            "color": "#ff0080",
+            "description": "Twelve screen prints made from frames of a fluid simulation.",
+            "details": [
+              "Each print layers three translucent inks, so colours mix on the paper the way light mixes on screen.",
+              "Exhibited in a small group show and sold out in its first edition."
+            ],
+            "role": "Artist",
+            "tools": [
+              "Processing",
+              "screen printing"
+            ],
+            "image": "",
+            "link": "",
+            "linkLabel": ""
+          }
+        ]
+      };
+      (function () {
+        function isObj(o) { return o && typeof o === "object" && !Array.isArray(o); }
+        function merge(a, b) {
+          var out = {}, k;
+          for (k in a) out[k] = isObj(a[k]) ? merge(a[k], {}) : Array.isArray(a[k]) ? a[k].slice() : a[k];
+          if (isObj(b)) for (k in b) {
+            if (b[k] === undefined || b[k] === null) continue;
+            out[k] = isObj(a[k]) && isObj(b[k]) ? merge(a[k], b[k]) : b[k];
+          }
+          return out;
+        }
+        var user = window.SITE_CONFIG || {}, preview = false;
+        try { preview = window.parent !== window; } catch (e) { preview = true; }
+        /* live preview from admin.html: the config arrives in window.name across a reload */
+        if (preview && typeof window.name === "string" && window.name.indexOf("SITE_CONFIG:") === 0) {
+          try { var pv = JSON.parse(window.name.slice(12)); user = pv.c || user; window.__previewScroll = pv.y || 0; } catch (e) {}
+        }
+        var C = window.CFG = merge(window.SITE_DEFAULTS, user);
+        window.__cfgMerge = merge;
+        window.__isPreview = preview;
 
-    h1 {
-      font-size: 42px;
-      color: #62d9ff;
-    }
+        /* colour helpers shared by the scripts below */
+        function rgb(hex) {
+          hex = String(hex || "#000").replace("#", "");
+          if (hex.length === 3) hex = hex.replace(/./g, "$&$&");
+          var n = parseInt(hex.slice(0, 6), 16) || 0;
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+        function hue(hex) {
+          var c = rgb(hex), r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h;
+          if (!d) return 0;
+          if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+          return (Math.round(h * 60) + 360) % 360;
+        }
+        window.__cu = { rgb: rgb, rgbStr: function (h) { return rgb(h).join(","); }, rgb01: function (h) { var c = rgb(h); return [c[0] / 255, c[1] / 255, c[2] / 255]; }, hue: hue };
 
-    p {
-      font-size: 20px;
-      color: #d7e3ef;
-    }
-  </style>
-</head>
-<body>
-  <h1>پروژه‌های Maboox</h1>
-  <p>ایده‌ها، ابزارها و پروژه‌هایی که ساخته‌ام.</p>
-</body>
+        /* page language, title, fonts */
+        var root = document.documentElement;
+        root.setAttribute("lang", C.meta.lang || "en");
+        root.setAttribute("dir", C.meta.dir === "rtl" ? "rtl" : "ltr");
+        document.title = C.meta.title;
+        function fontLink(fam, w) {
+          if (!fam) return;
+          var l = document.createElement("link"); l.rel = "stylesheet";
+          l.href = "https://fonts.googleapis.com/css2?family=" + encodeURIComponent(fam).replace(/%20/g, "+") + (w ? ":wght@" + w : "") + "&display=swap";
+          document.head.appendChild(l);
+        }
+        var T = C.theme;
+        fontLink(T.bodyFont, "400;500;600");
+        if (T.monoFont && T.monoFont !== T.bodyFont) fontLink(T.monoFont, "400");
+        if (T.headingFont && T.headingFont !== T.bodyFont && T.headingFont !== T.monoFont) fontLink(T.headingFont, "");
+
+        /* CSS variables: re-run when the admin preview sends live values */
+        window.__applyTheme = function () {
+          var T = C.theme, s = root.style, cu = window.__cu, cur = C.cursor, B = C.bubbles;
+          s.setProperty("--acc", T.accentHue);
+          s.setProperty("--acc2", T.hoverHue);
+          s.setProperty("--x-head-color", T.headingColor);
+          s.setProperty("--bg1", T.bgTop); s.setProperty("--bg2", T.bgMid); s.setProperty("--bg3", T.bgBottom);
+          s.setProperty("--x-head-font", '"' + T.headingFont + '"');
+          s.setProperty("--x-mono", '"' + T.monoFont + '"');
+          if (T.bodyFont && T.bodyFont !== "Geist") s.setProperty("--sans", '"' + T.bodyFont + '", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif');
+          else s.removeProperty("--sans");
+          s.setProperty("--cur-size", cur.size + "px");
+          s.setProperty("--cur-hover", Math.round(cur.size * 64 / 38) + "px");
+          s.setProperty("--cur-dot", cur.dotSize + "px");
+          s.setProperty("--cur-color", cur.color);
+          s.setProperty("--bub-bg", cu.rgb(B.bg).join(" "));
+          s.setProperty("--bub-a", B.bgOpacity);
+          s.setProperty("--bub-fg", B.textColor);
+          s.setProperty("--bub-fs", B.fontSize + "px");
+        };
+        window.__applyTheme();
+
+        /* ---- ONE animation loop for the whole page: koi, fluid, text and cursor subscribe to it ----
+           Each subscriber gets (now, dt) with dt the real frame time in seconds, clamped to 1/30,
+           so motion looks the same at 60, 120 or 144 Hz. The loop stops while the tab is hidden. */
+        window.__loop = (function () {
+          var subs = [], raf = 0, last = 0, startAt = performance.now();
+          var ORDER = ["high", "medium", "low"];
+          var PRESETS = {
+            high:   { name: "high",   fluidDPR: 1.25, simCap: 1e9, dyeCap: 1e9, dyeCapMobile: 1e9, iterCap: 1e9, koiDPR: 1.5,  readEvery: 3, textBlur: true },
+            medium: { name: "medium", fluidDPR: 1,    simCap: 96,  dyeCap: 384, dyeCapMobile: 256, iterCap: 12,  koiDPR: 1.25, readEvery: 3, textBlur: false },
+            low:    { name: "low",    fluidDPR: 0.75, simCap: 64,  dyeCap: 256, dyeCapMobile: 192, iterCap: 8,   koiDPR: 1,    readEvery: 4, textBlur: false }
+          };
+          var auto = 0, win = { t: 0, n: 0, sum: 0 }, cool = 0, avg = 0;
+          function P() { return window.CFG.perf || {}; }
+          function quality() {
+            var p = P(), base = p.lite ? 2 : Math.max(0, ORDER.indexOf(p.quality));
+            return PRESETS[ORDER[Math.max(base, p.autoDowngrade === false ? 0 : auto)]];
+          }
+          /* auto-downgrade: average frame time over 2 s above the limit (22 ms) drops one quality step */
+          function monitor(ms, now) {
+            if (now - startAt < 1500) return;
+            if (!win.n) win.t = now;
+            win.sum += Math.min(ms, 250); win.n++;
+            if (now - win.t < 2000) return;
+            avg = win.sum / win.n; win.n = 0; win.sum = 0;
+            var p = P();
+            if (p.autoDowngrade !== false && avg > (+p.autoThresholdMs || 22) && now > cool && auto < 2) { auto++; cool = now + 2000; }
+          }
+          function frame(now) {
+            raf = 0;
+            var ms = last ? now - last : 16.667; last = now;
+            var dt = Math.min(Math.max(ms, 0.1) / 1000, 1 / 30);
+            for (var i = 0; i < subs.length; i++) {
+              var s = subs[i]; if (s.dead) continue;
+              try { s.fn(now, dt); } catch (e) { s.dead = true; if (window.console) console.error(e); }
+            }
+            monitor(ms, now);
+            raf = requestAnimationFrame(frame);
+          }
+          function start() { if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = 0; }
+            else { startAt = performance.now(); win.n = 0; win.sum = 0; start(); }
+          });
+          start();
+          return {
+            add: function (order, fn) { subs.push({ o: order, fn: fn }); subs.sort(function (a, b) { return a.o - b.o; }); },
+            quality: quality,
+            info: function () { return { quality: quality().name, autoLevel: ORDER[auto], avgFrameMs: Math.round(avg * 100) / 100 }; }
+          };
+        })();
+        window.__perf = window.__loop;
+      })();
+    </script>
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* Dark water behind everything; the ink and koi canvas sits on top of it, under the content. */
+      /* The water gradient sits on html so the WebGL fluid canvas (z-index -1) paints above it and below all content. */
+      :root { --acc: 190; --acc2: 20; --x-head-color: #f4fbff; --bg1: #0b2135; --bg2: #06111d; --bg3: #03070d; --x-head-font: "Archivo Black"; --x-mono: "Geist Mono";
+        --cur-size: 38px; --cur-hover: 64px; --cur-dot: 8px; --cur-color: #e9fdff; --bub-bg: 6 14 24; --bub-a: 0.86; --bub-fg: #fff; --bub-fs: 15px; }
+      html { background: radial-gradient(120% 80% at 50% 0%, var(--bg1) 0%, var(--bg2) 48%, var(--bg3) 100%) fixed, var(--bg3); }
+      body { background: transparent; }
+      #fluid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+      /* The water canvas floats above the content (screen blend keeps text readable) and under the nav, overlay and cursor. */
+      .x-water { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; display: block; mix-blend-mode: screen; }
+
+      /* Custom glowing cursor (fine pointers only) */
+      @media (hover: hover) and (pointer: fine) {
+        body.x-has-cursor, body.x-has-cursor a, body.x-has-cursor button { cursor: none; }
+      }
+      .x-cursor { position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none; mix-blend-mode: normal; opacity: 0; transition: opacity var(--dur-quick) var(--ease-out); }
+      body.x-has-cursor .x-cursor { opacity: 1; }
+      .x-cursor__dot, .x-cursor__ring { position: fixed; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+      .x-cursor__dot { width: var(--cur-dot); height: var(--cur-dot); margin: calc(var(--cur-dot) / -2) 0 0 calc(var(--cur-dot) / -2); background: var(--cur-color); box-shadow: 0 0 10px 3px hsl(var(--acc) 100% 70% / 0.9), 0 0 28px 8px hsl(var(--acc) 100% 60% / 0.45); }
+      .x-cursor__ring { width: var(--cur-size); height: var(--cur-size); margin: calc(var(--cur-size) / -2) 0 0 calc(var(--cur-size) / -2); border: 1px solid hsl(var(--acc) 100% 75% / 0.55); box-shadow: 0 0 18px hsl(var(--acc) 100% 60% / 0.35), inset 0 0 12px hsl(var(--acc) 100% 60% / 0.25); transition: width 260ms var(--ease-out), height 260ms var(--ease-out), margin 260ms var(--ease-out), border-color 260ms; }
+      .x-cursor.is-hover .x-cursor__ring { width: var(--cur-hover); height: var(--cur-hover); margin: calc(var(--cur-hover) / -2) 0 0 calc(var(--cur-hover) / -2); border-color: hsl(var(--acc2) 100% 70% / 0.7); }
+
+      /* Top nav */
+      .x-nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: rgb(6 17 29 / 0.55); border: 1px solid var(--stroke-primary); backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur); max-width: calc(100% - 2 * var(--gutter)); overflow-x: auto; scrollbar-width: none; }
+      .x-nav a { font: var(--type-label); color: var(--text-secondary); text-decoration: none; padding: 0 14px; min-height: var(--tap); display: inline-flex; align-items: center; border-radius: var(--r-pill); white-space: nowrap; transition: color var(--dur-quick), background var(--dur-quick); }
+      .x-nav a:hover, .x-nav a.is-active { color: var(--text-primary); background: var(--hover-wash); }
+      .x-nav a b { font-weight: var(--weight-regular); font-family: var(--x-mono), monospace; font-size: var(--size-caption); opacity: 0.6; margin-inline-end: 6px; }
+
+      /* Hero */
+      .x-hero { min-height: 100svh; display: grid; align-content: center; gap: 20px; padding: 96px 0 72px; position: relative; }
+      .x-eyebrow { font: var(--type-tag); letter-spacing: 0.18em; text-transform: uppercase; color: hsl(var(--acc) 100% 78%); margin: 0; }
+      .x-hero h1 { font: 400 clamp(40px, 7.6vw, 116px)/0.98 var(--x-head-font), var(--sans); text-transform: uppercase; letter-spacing: -0.01em; margin: 0; max-width: 14ch; color: var(--x-head-color); text-shadow: 0 0 18px rgb(220 250 255 / 0.35), 0 0 48px hsl(var(--acc) 100% 60% / 0.35); }
+      .x-hero h1 span { color: var(--x-head-color); text-shadow: 0 0 14px rgb(255 255 255 / 0.5), 0 0 40px hsl(var(--acc) 100% 60% / 0.65); }
+      .x-display { font-family: var(--x-head-font), var(--sans); font-weight: 400; text-transform: uppercase; letter-spacing: 0; text-shadow: 0 0 28px hsl(var(--acc) 100% 60% / 0.25); }
+      .x-lede { font: var(--type-lede); color: var(--text-secondary); max-width: 34ch; margin: 0; }
+      .x-stir { font: var(--type-caption); color: var(--text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin: 0; }
+      .x-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font: var(--type-caption); color: var(--text-secondary); letter-spacing: 0.22em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0; white-space: nowrap; }
+      .x-hint::after { content: ""; width: 1px; height: 44px; background: linear-gradient(hsl(var(--acc) 100% 75%), transparent); animation: x-drip 2.4s var(--ease-out) infinite; }
+      .x-hint::before { content: none; }
+      @keyframes x-drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+      /* Work: 3D tilt gallery */
+      .x-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+      .x-tile { all: unset; box-sizing: border-box; display: flex; flex-direction: column; position: relative; border-radius: var(--r-l); background-color: #0a1826; border: 1px solid var(--stroke-primary); transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 500ms var(--ease-out), border-color var(--dur-quick), box-shadow 500ms var(--ease-out); }
+      .x-tile:hover { transition: transform 90ms linear, border-color var(--dur-quick), box-shadow 500ms var(--ease-out); border-color: hsl(var(--h) 100% 70% / 0.45); box-shadow: 0 24px 60px -20px hsl(var(--h) 100% 55% / 0.45); }
+      .x-tile:focus-visible { outline: 2px solid hsl(var(--acc) 100% 75%); outline-offset: 4px; }
+      .x-tile .x-art { border-radius: calc(var(--r-l) - 1px) calc(var(--r-l) - 1px) 0 0; aspect-ratio: 4 / 3; }
+      .x-tile__glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.16), transparent 55%); opacity: 0; transition: opacity 300ms; }
+      .x-tile:hover .x-tile__glare { opacity: 1; }
+      .x-tile__body { padding: 16px 18px 20px; display: grid; gap: 6px; transform: translateZ(28px); }
+      .x-tile__num { font: var(--type-caption); font-family: var(--x-mono), monospace; color: hsl(var(--h) 100% 78%); }
+      .x-tile__title { font: var(--type-heading); color: var(--text-primary); }
+      .x-tile__meta { font: var(--type-small); color: var(--text-secondary); }
+
+      /* Procedural project art: glowing ink pools in the project's hue */
+      .x-art { position: relative; overflow: hidden; background:
+          radial-gradient(55% 60% at 30% 38%, hsl(var(--h) 95% 62% / 0.85), transparent 70%),
+          radial-gradient(45% 50% at 74% 68%, hsl(calc(var(--h) + 45) 95% 58% / 0.6), transparent 70%),
+          repeating-radial-gradient(circle at 30% 38%, transparent 0 16px, hsl(var(--h) 100% 85% / 0.09) 16px 17px),
+          #06111d; }
+      .x-art::after { content: attr(data-num); position: absolute; right: 14px; bottom: 4px; font: var(--weight-medium) 72px/1 var(--sans); letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px hsl(var(--h) 100% 88% / 0.5); }
+      .x-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-art.has-img { background: #06111d; }
+      .x-art svg { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; opacity: 0.85; }
+
+      /* Project detail overlay */
+      .x-overlay { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; padding: var(--gutter); background: rgb(3 7 13 / 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; transition: opacity 280ms var(--ease-out); }
+      .x-overlay[hidden] { display: none; }
+      .x-overlay.is-open { opacity: 1; }
+      .x-panel { width: min(980px, 100%); max-height: calc(100svh - 2 * var(--gutter)); overflow: auto; border-radius: var(--r-xl); background: rgb(8 20 34 / 0.94); border: 1px solid var(--stroke-primary); box-shadow: 0 40px 120px -30px hsl(var(--h, 190) 100% 50% / 0.5); display: grid; grid-template-columns: 1.1fr 1fr; }
+      .x-panel .x-art { min-height: 320px; }
+      .x-panel__info { padding: 28px; display: grid; gap: 14px; align-content: start; }
+      .x-panel__info h3 { font: var(--type-title); margin: 0; }
+      .x-panel__info p { font: var(--type-body); color: var(--text-secondary); margin: 0; }
+      .x-panel__info .x-panel__summary { font: var(--type-lede); color: var(--text-primary); }
+      .x-panel__facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 4px 0 0; font: var(--type-small); }
+      .x-panel__facts dt { color: var(--text-secondary); }
+      .x-panel__facts dd { margin: 0; }
+      .x-panel__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .x-panel__bar span { font: var(--type-caption); font-family: var(--x-mono), monospace; color: var(--text-secondary); }
+      .x-panel__nav { display: flex; gap: 8px; margin-top: 8px; }
+      .x-panel__fade { transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out); }
+      .x-panel__fade.is-swap { opacity: 0; transform: translateY(6px); }
+      @media (max-width: 720px) { .x-panel { grid-template-columns: 1fr; } .x-panel .x-art { min-height: 220px; } }
+
+      /* About: one-line arc and a row of tool pills */
+      .x-arc { font: var(--type-small); font-family: var(--x-mono), monospace; color: var(--text-secondary); margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+      .x-arc span { color: var(--text-primary); }
+      .x-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+
+      /* Koi easter egg: speech bubble pinned where the head was when poked */
+      .x-bubble { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; max-width: 260px; padding: 10px 14px; border-radius: var(--r-s); background: rgb(var(--bub-bg) / var(--bub-a)); border: 1px solid hsl(var(--acc) 100% 75% / 0.3); color: var(--bub-fg); font-family: var(--sans); font-size: var(--bub-fs); line-height: 1.4; font-weight: var(--weight-regular); box-shadow: 0 4px 20px rgb(0 0 0 / 0.35); opacity: 0; transition: opacity 450ms var(--ease-out); }
+      .x-bubble.is-on { opacity: 1; }
+
+      @media (prefers-reduced-motion: reduce) { .x-hint::after { animation: none; } .x-tile, .x-tile:hover { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <canvas id="fluid" aria-hidden="true"></canvas>
+    <canvas class="x-water" id="x-water" aria-hidden="true"></canvas>
+    <div class="x-cursor" id="x-cursor" aria-hidden="true"><div class="x-cursor__ring"></div><div class="x-cursor__dot"></div></div>
+    <div class="x-bubble" id="x-bubble" role="status" aria-live="polite"></div>
+
+    <nav class="x-nav" id="x-nav" aria-label="Sections"></nav>
+
+    <div class="page" id="top">
+      <main class="main">
+        <section class="x-hero" aria-label="Introduction">
+          <p class="x-eyebrow" id="t-kicker"></p>
+          <h1 id="t-headline"></h1>
+          <p class="x-lede" id="t-sub"></p>
+          <div class="links" id="t-buttons"></div>
+          <p class="x-stir" id="t-hint"></p>
+          <p class="x-hint" id="t-scroll"></p>
+        </section>
+
+
+        <section class="section" id="work" data-nav="Work">
+          <div class="head">
+            <p class="head__eyebrow"></p>
+            <h2 class="x-display"></h2>
+          </div>
+          <div class="x-gallery" id="x-gallery"></div>
+        </section>
+
+        <section class="section" id="about" data-nav="About">
+          <div class="head">
+            <p class="head__eyebrow"></p>
+            <h2 class="x-display"></h2>
+          </div>
+          <div class="prose" id="t-about"></div>
+          <p class="x-arc" id="t-timeline"></p>
+          <p class="x-tools" id="t-tools"></p>
+        </section>
+
+        <section class="section" id="contact" data-nav="Contact">
+          <div class="head">
+            <p class="head__eyebrow"></p>
+            <h2 class="x-display"></h2>
+          </div>
+          <aside class="callout" aria-label="Contact" id="t-contact">
+            <p class="callout__lead" id="t-contact-text"></p>
+          </aside>
+        </section>
+      </main>
+      <footer class="foot">
+        <p id="t-footer"></p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" id="t-badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+
+    <!-- Project detail overlay -->
+    <div class="x-overlay" id="x-overlay" hidden>
+      <div class="x-panel" id="x-panel" role="dialog" aria-modal="true" aria-labelledby="x-p-title">
+        <div class="x-art" id="x-p-art"></div>
+        <div class="x-panel__info">
+          <div class="x-panel__bar"><span id="x-p-count">01 / 06</span><button class="btn" type="button" id="x-p-close" aria-label="Close project"></button></div>
+          <div class="x-panel__fade" id="x-p-fade">
+            <p class="x-eyebrow" id="x-p-meta"></p>
+            <h3 id="x-p-title"></h3>
+            <p class="x-panel__summary" id="x-p-summary"></p>
+            <div id="x-p-details"></div>
+            <dl class="x-panel__facts" id="x-p-facts"></dl>
+          </div>
+          <div class="x-panel__nav">
+            <button class="btn" type="button" id="x-p-prev" aria-label="Previous project"></button>
+            <button class="btn" type="button" id="x-p-next" aria-label="Next project"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ================================================================
+         TEXTS: fills the page from CFG.texts before anything else runs.
+         ================================================================ */
+      (function () {
+        var C = window.CFG, T = C.texts;
+        function $(id) { return document.getElementById(id); }
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function setText(el, v) { if (el) el.textContent = v == null ? "" : String(v); }
+        function href(t) { t = String(t || ""); return /^(#|[a-z]+:|\/|\.)/i.test(t) ? t : "#" + t; }
+        function external(a) { if (/^https?:/i.test(a.getAttribute("href"))) { a.target = "_blank"; a.rel = "noopener"; } }
+
+        /* top nav; each target section also gets the label for the footer nav */
+        var nav = $("x-nav");
+        (T.nav || []).forEach(function (n, i) {
+          var a = document.createElement("a"), b = document.createElement("b");
+          a.href = href(n.target); b.textContent = pad(i + 1);
+          a.appendChild(b); a.appendChild(document.createTextNode(n.label || ""));
+          external(a); nav.appendChild(a);
+          var sec = a.getAttribute("href").charAt(0) === "#" ? document.getElementById(a.getAttribute("href").slice(1)) : null;
+          if (sec) sec.setAttribute("data-nav", n.label || "");
+        });
+        if (!nav.children.length) nav.style.display = "none";
+
+        /* hero */
+        setText($("t-kicker"), T.kicker);
+        var h1 = $("t-headline");
+        h1.appendChild(document.createTextNode((T.headline || "") + (T.headlineHighlight ? " " : "")));
+        if (T.headlineHighlight) { var sp = document.createElement("span"); sp.textContent = T.headlineHighlight; h1.appendChild(sp); }
+        setText($("t-sub"), T.sub);
+        (T.buttons || []).forEach(function (b) {
+          if (!b || !b.label) return;
+          var a = document.createElement("a"); a.className = "btn"; a.href = href(b.href); a.textContent = b.label; external(a);
+          $("t-buttons").appendChild(a); $("t-buttons").appendChild(document.createTextNode("\n"));
+        });
+        setText($("t-hint"), T.hint); if (!T.hint) $("t-hint").style.display = "none";
+        setText($("t-scroll"), T.scrollLabel); if (!T.scrollLabel) $("t-scroll").style.display = "none";
+
+        /* section heads */
+        function head(id, s) {
+          var sec = $(id); if (!sec || !s) return;
+          setText(sec.querySelector(".head__eyebrow"), s.eyebrow);
+          setText(sec.querySelector(".head h2"), s.heading);
+          if (s.sub) { var p = document.createElement("p"); p.className = "head__sub"; p.textContent = s.sub; sec.querySelector(".head").appendChild(p); }
+        }
+        head("work", T.work); head("about", T.about); head("contact", T.contact);
+
+        /* about: blank lines split paragraphs */
+        String(T.about.paragraph || "").split(/\n\s*\n/).forEach(function (t) {
+          if (!t.trim()) return;
+          var p = document.createElement("p"); p.textContent = t.trim(); $("t-about").appendChild(p);
+        });
+        var tl = $("t-timeline");
+        (T.about.timeline || []).forEach(function (t, i) {
+          if (i) tl.appendChild(document.createTextNode(" → "));
+          var s = document.createElement("span"); s.textContent = t; tl.appendChild(s);
+        });
+        if (!tl.children.length) tl.style.display = "none";
+        var tools = $("t-tools");
+        (T.about.tools || []).forEach(function (t, i) {
+          if (i) tools.appendChild(document.createTextNode(" "));
+          var s = document.createElement("span"); s.className = "pill"; s.textContent = t; tools.appendChild(s);
+        });
+        if (!tools.children.length) tools.style.display = "none";
+
+        /* contact */
+        setText($("t-contact-text"), T.contact.text);
+        var links = [];
+        if (T.contact.instagramUrl) links.push({ label: T.contact.instagramLabel || "Instagram", url: T.contact.instagramUrl });
+        (T.contact.links || []).forEach(function (l) { if (l && l.url) links.push(l); });
+        links.forEach(function (l) {
+          var a = document.createElement("a"); a.className = "btn"; a.href = l.url; a.textContent = l.label || l.url; external(a);
+          $("t-contact").appendChild(document.createTextNode("\n")); $("t-contact").appendChild(a);
+        });
+
+        /* footer and overlay labels */
+        setText($("t-footer"), T.footer);
+        if (!T.showBadge) $("t-badge").style.display = "none";
+        setText($("x-p-close"), T.ui.close); setText($("x-p-prev"), T.ui.prev); setText($("x-p-next"), T.ui.next);
+      })();
+    </script>
+    <script src="hark.js"></script>
+    <script>
+      /* This page is always dark water. */
+      document.documentElement.setAttribute("data-theme", "dark");
+    </script>
+    <script>
+      /* ================================================================
+         WebGL fluid: a stable-fluids solver on the GPU (curl, vorticity
+         confinement, divergence, Jacobi pressure, gradient subtract,
+         semi-Lagrangian advection), written from scratch in the style of
+         PavelDoGreat's WebGL-Fluid-Simulation. The cursor and the koi
+         splat force and jewel-toned dye into it. Exposes window.__fluid.
+         ================================================================ */
+      (function () {
+        window.__fluid = { ok: false };
+        var canvas = document.getElementById("fluid");
+        if (!canvas) return;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var mobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || Math.min(window.innerWidth, window.innerHeight) < 600;
+        var F0 = window.CFG.fluid;
+        if (!F0.enabled) { canvas.style.display = "none"; window.__fluidVel = null; return; }
+        /* resolution and pixel ratio follow the quality preset (high / medium / low, or auto-downgraded) */
+        function want() {
+          var q = window.__loop.quality(), F = window.CFG.fluid;
+          return {
+            SIM: Math.max(16, Math.round(Math.min(+F.simRes, q.simCap))),
+            DYE: Math.max(64, Math.round(Math.min(mobile ? +F.dyeResMobile : +F.dyeRes, mobile ? q.dyeCapMobile : q.dyeCap))),
+            DPR: Math.min(window.devicePixelRatio || 1, q.fluidDPR), q: q
+          };
+        }
+        var W0 = want(), CFG = { SIM: W0.SIM, DYE: W0.DYE, DPR: W0.DPR, Q: W0.q };
+        /* live values, read from CFG.fluid every frame so the admin preview can change them */
+        function syncCFG() {
+          var F = window.CFG.fluid, T = window.CFG.koi.trail || {};
+          CFG.CURL = +F.curl; CFG.PRESSURE = +F.pressure; CFG.ITER = Math.max(1, Math.min(CFG.Q.iterCap, Math.round(F.iterations)));
+          CFG.TRAIL_DISS = 2.3 / Math.max(0.2, +T.fade || 1.8); /* ~10% left after koi.trail.fade seconds */
+          CFG.VEL_DISS = +F.velDissipation; CFG.DYE_DISS = +F.dyeDissipation;
+          CFG.FORCE = reduce ? F.force * 0.4 : +F.force; CFG.RADIUS = +F.radius; CFG.COLOR = reduce ? F.intensity * 0.8 : +F.intensity;
+          CFG.INK = window.__cu.rgb01(F.dyeColor);
+          CFG.CLICK_MIN = Math.max(0, Math.round(F.clickSplatsMin)); CFG.CLICK_MAX = Math.max(CFG.CLICK_MIN, Math.round(F.clickSplatsMax));
+        }
+        syncCFG();
+
+        var opts = { alpha: true, depth: false, stencil: false, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: false };
+        var gl = null, gl2 = false;
+        try { gl = canvas.getContext("webgl2", opts); gl2 = !!gl; if (!gl) gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts); } catch (e) { gl = null; }
+        function fail() { canvas.style.display = "none"; window.__fluid = { ok: false }; window.__fluidVel = null; }
+        if (!gl) { fail(); return; }
+
+        var HALF, linear;
+        if (gl2) {
+          gl.getExtension("EXT_color_buffer_float");
+          gl.getExtension("EXT_color_buffer_half_float");
+          HALF = gl.HALF_FLOAT; linear = true; /* RGBA16F is always filterable in WebGL2 */
+        } else {
+          var hf = gl.getExtension("OES_texture_half_float");
+          if (!hf) { fail(); return; }
+          HALF = hf.HALF_FLOAT_OES;
+          linear = !!gl.getExtension("OES_texture_half_float_linear");
+        }
+        var IFMT = gl2 ? gl.RGBA16F : gl.RGBA, FMT = gl.RGBA;
+        var FILT = linear ? gl.LINEAR : gl.NEAREST;
+        gl.clearColor(0, 0, 0, 0);
+
+        /* ---- shaders ---- */
+        var VS = "precision highp float;attribute vec2 aPosition;varying vec2 vUv,vL,vR,vT,vB;uniform vec2 texelSize;" +
+          "void main(){vUv=aPosition*.5+.5;vL=vUv-vec2(texelSize.x,0.);vR=vUv+vec2(texelSize.x,0.);vT=vUv+vec2(0.,texelSize.y);vB=vUv-vec2(0.,texelSize.y);gl_Position=vec4(aPosition,0.,1.);}";
+        var HEAD = "precision highp float;precision highp sampler2D;varying vec2 vUv,vL,vR,vT,vB;\n";
+        var FS = {
+          copy: "uniform sampler2D uTexture;void main(){gl_FragColor=texture2D(uTexture,vUv);}",
+          clear: "uniform sampler2D uTexture;uniform float value;void main(){gl_FragColor=value*texture2D(uTexture,vUv);}",
+          /* rgb = cursor/click ink, alpha = the koi's trail (it fades on its own clock) */
+          splat: "uniform sampler2D uTarget;uniform float aspectRatio,radius;uniform vec4 color;uniform vec2 point;" +
+            "void main(){vec2 p=vUv-point;p.x*=aspectRatio;gl_FragColor=texture2D(uTarget,vUv)+exp(-dot(p,p)/radius)*color;}",
+          advection: "uniform sampler2D uVelocity,uSource;uniform vec2 texelSize,dyeTexelSize;uniform float dt,dissipation,dissipationA;" +
+            "vec4 bilerp(sampler2D s,vec2 uv,vec2 ts){vec2 st=uv/ts-.5;vec2 i=floor(st);vec2 f=fract(st);" +
+            "vec4 a=texture2D(s,(i+vec2(.5,.5))*ts),b=texture2D(s,(i+vec2(1.5,.5))*ts),c=texture2D(s,(i+vec2(.5,1.5))*ts),d=texture2D(s,(i+vec2(1.5,1.5))*ts);" +
+            "return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}" +
+            "void main(){\n#ifdef MANUAL_FILTERING\nvec2 co=vUv-dt*bilerp(uVelocity,vUv,texelSize).xy*texelSize;vec4 r=bilerp(uSource,co,dyeTexelSize);\n#else\n" +
+            "vec2 co=vUv-dt*texture2D(uVelocity,vUv).xy*texelSize;vec4 r=texture2D(uSource,co);\n#endif\ngl_FragColor=vec4(r.rgb/(1.+dissipation*dt),r.a/(1.+dissipationA*dt));}",
+          divergence: "uniform sampler2D uVelocity;void main(){float L=texture2D(uVelocity,vL).x,R=texture2D(uVelocity,vR).x,T=texture2D(uVelocity,vT).y,B=texture2D(uVelocity,vB).y;" +
+            "vec2 C=texture2D(uVelocity,vUv).xy;if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}",
+          curl: "uniform sampler2D uVelocity;void main(){float L=texture2D(uVelocity,vL).y,R=texture2D(uVelocity,vR).y,T=texture2D(uVelocity,vT).x,B=texture2D(uVelocity,vB).x;" +
+            "gl_FragColor=vec4(.5*(R-L-T+B),0.,0.,1.);}",
+          vorticity: "uniform sampler2D uVelocity,uCurl;uniform float curl,dt;void main(){float L=texture2D(uCurl,vL).x,R=texture2D(uCurl,vR).x,T=texture2D(uCurl,vT).x,B=texture2D(uCurl,vB).x,C=texture2D(uCurl,vUv).x;" +
+            "vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+.0001;f*=curl*C;f.y*=-1.;vec2 v=texture2D(uVelocity,vUv).xy+f*dt;gl_FragColor=vec4(clamp(v,-1000.,1000.),0.,1.);}",
+          pressure: "uniform sampler2D uPressure,uDivergence;void main(){float L=texture2D(uPressure,vL).x,R=texture2D(uPressure,vR).x,T=texture2D(uPressure,vT).x,B=texture2D(uPressure,vB).x;" +
+            "gl_FragColor=vec4((L+R+B+T-texture2D(uDivergence,vUv).x)*.25,0.,0.,1.);}",
+          gradient: "uniform sampler2D uPressure,uVelocity;void main(){float L=texture2D(uPressure,vL).x,R=texture2D(uPressure,vR).x,T=texture2D(uPressure,vT).x,B=texture2D(uPressure,vB).x;" +
+            "vec2 v=texture2D(uVelocity,vUv).xy-vec2(R-L,T-B);gl_FragColor=vec4(v,0.,1.);}",
+          /* white ink: no glow, only light shading from the dye gradient */
+          display: "uniform sampler2D uTexture;uniform vec2 texelSize;uniform vec3 uInk;vec3 g(vec2 uv){vec4 s=texture2D(uTexture,uv);return s.rgb+s.aaa;}" +
+            "void main(){vec3 c=g(vUv);vec3 l=g(vL),r=g(vR),t=g(vT),b=g(vB);" +
+            "vec3 n=normalize(vec3(length(r)-length(l),length(t)-length(b),length(texelSize)));float sh=clamp(n.z+.85,.85,1.);" +
+            "float v=dot(c,vec3(.3333))*sh;v=1.-exp(-v*1.2);gl_FragColor=vec4(uInk*v,v);}",
+          /* velocity + curl packed into bytes for readback: sqrt companding keeps small flows precise */
+          velOut: "uniform sampler2D uVelocity,uCurl;uniform float scale;" +
+            "vec2 enc(vec2 v){return .5+.5*sign(v)*sqrt(clamp(abs(v)/scale,0.,1.));}" +
+            "void main(){vec2 v=texture2D(uVelocity,vUv).xy;float c=texture2D(uCurl,vUv).x;" +
+            "gl_FragColor=vec4(enc(v),.5+.5*sign(c)*sqrt(clamp(abs(c)/scale,0.,1.)),1.);}"
+        };
+
+        function compile(type, src) {
+          var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+          return s;
+        }
+        var vs;
+        function Program(fsrc, defs) {
+          var p = gl.createProgram();
+          gl.attachShader(p, vs); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, (defs || "") + HEAD + fsrc));
+          gl.bindAttribLocation(p, 0, "aPosition"); gl.linkProgram(p);
+          if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+          var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+          for (var i = 0; i < n; i++) { var nm = gl.getActiveUniform(p, i).name; u[nm] = gl.getUniformLocation(p, nm); }
+          return { p: p, u: u, bind: function () { gl.useProgram(p); } };
+        }
+
+        var P = {};
+        try {
+          vs = compile(gl.VERTEX_SHADER, VS);
+          Object.keys(FS).forEach(function (k) { P[k] = Program(FS[k], k === "advection" && !linear ? "#define MANUAL_FILTERING\n" : ""); });
+        } catch (e) { fail(); return; }
+
+        /* full-screen quad */
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(0);
+        function blit(t) {
+          if (t) { gl.viewport(0, 0, t.w, t.h); gl.bindFramebuffer(gl.FRAMEBUFFER, t.fbo); }
+          else { gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+          gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+        }
+
+        /* ---- framebuffers ---- */
+        function FBO(w, h, ifmt, fmt, type, filt) {
+          gl.activeTexture(gl.TEXTURE0);
+          var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, fmt, type, null);
+          var fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+          if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("fbo");
+          gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT);
+          return { tex: tex, fbo: fbo, w: w, h: h, tx: 1 / w, ty: 1 / h,
+            attach: function (id) { gl.activeTexture(gl.TEXTURE0 + id); gl.bindTexture(gl.TEXTURE_2D, tex); return id; },
+            free: function () { gl.deleteTexture(tex); gl.deleteFramebuffer(fbo); } };
+        }
+        function Double(w, h, filt) {
+          var a = FBO(w, h, IFMT, FMT, HALF, filt), b = FBO(w, h, IFMT, FMT, HALF, filt);
+          return { w: w, h: h, tx: 1 / w, ty: 1 / h, read: a, write: b, swap: function () { var t = this.read; this.read = this.write; this.write = t; },
+            free: function () { this.read.free(); this.write.free(); } };
+        }
+        function resizeDouble(d, w, h, filt) {
+          if (d.w === w && d.h === h) return d;
+          var n = Double(w, h, filt);
+          P.copy.bind(); gl.uniform1i(P.copy.u.uTexture, d.read.attach(0)); blit(n.read);
+          d.free(); return n;
+        }
+        function res(r) {
+          var a = gl.drawingBufferWidth / gl.drawingBufferHeight; if (a < 1) a = 1 / a;
+          var mn = Math.round(r), mx = Math.round(r * a);
+          return gl.drawingBufferWidth > gl.drawingBufferHeight ? { w: mx, h: mn } : { w: mn, h: mx };
+        }
+
+        var dye, vel, divg, curlF, pres;
+        function sizeCanvas() {
+          var w = Math.max(1, Math.floor(canvas.clientWidth * CFG.DPR)), h = Math.max(1, Math.floor(canvas.clientHeight * CFG.DPR));
+          if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; return true; }
+          return false;
+        }
+        function initFBOs() {
+          var s = res(CFG.SIM), d = res(CFG.DYE);
+          if (!dye) dye = Double(d.w, d.h, FILT); else dye = resizeDouble(dye, d.w, d.h, FILT);
+          if (!vel) vel = Double(s.w, s.h, FILT); else vel = resizeDouble(vel, s.w, s.h, FILT);
+          if (!divg || divg.w !== s.w || divg.h !== s.h) {
+            if (divg) { divg.free(); curlF.free(); pres.free(); }
+            divg = FBO(s.w, s.h, IFMT, FMT, HALF, gl.NEAREST); curlF = FBO(s.w, s.h, IFMT, FMT, HALF, gl.NEAREST); pres = Double(s.w, s.h, gl.NEAREST);
+          }
+        }
+        try { sizeCanvas(); initFBOs(); } catch (e) { fail(); return; }
+
+        /* ---- velocity readback for the liquid text: a 32x20 byte target every 3rd frame (4th on low).
+           WebGL2 reads asynchronously through a pixel-pack buffer + fence, so the GPU never stalls;
+           WebGL1 falls back to a plain readPixels. Values ease toward each new read between reads. ---- */
+        var RW = 32, RH = 20, VSCALE = 800, rb = null, rbBytes = new Uint8Array(RW * RH * 4), rbTarget = new Float32Array(RW * RH * 3), rbData = new Float32Array(RW * RH * 3);
+        try { rb = FBO(RW, RH, gl2 ? gl.RGBA8 : gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gl.LINEAR); } catch (e) { rb = null; }
+        var pbo = null, fence = null;
+        if (rb && gl2) {
+          try { pbo = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.bufferData(gl.PIXEL_PACK_BUFFER, rbBytes.byteLength, gl.STREAM_READ); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); } catch (e) { pbo = null; }
+        }
+        function dec(b) { var s = (b / 255 - 0.5) * 2; return (s < 0 ? -s * s : s * s) * VSCALE; }
+        function decode() {
+          /* sim texels/s -> screen px/s, flipped so row 0 is the top of the screen */
+          var kx = canvas.clientWidth / vel.w, ky = canvas.clientHeight / vel.h;
+          for (var row = 0; row < RH; row++) {
+            var sr = RH - 1 - row;
+            for (var col = 0; col < RW; col++) {
+              var i = (row * RW + col) * 4, o = (sr * RW + col) * 3;
+              var vx = dec(rbBytes[i]) * kx, vy = -dec(rbBytes[i + 1]) * ky, c = -dec(rbBytes[i + 2]);
+              rbTarget[o] = Math.abs(vx) < 2 ? 0 : vx; rbTarget[o + 1] = Math.abs(vy) < 2 ? 0 : vy; rbTarget[o + 2] = Math.abs(c) < 0.05 ? 0 : c;
+            }
+          }
+        }
+        function kickRead() {
+          if (!rb || fence) return;
+          var s = P.velOut; s.bind();
+          gl.uniform1i(s.u.uVelocity, vel.read.attach(0)); gl.uniform1i(s.u.uCurl, curlF.attach(1)); gl.uniform1f(s.u.scale, VSCALE);
+          blit(rb);
+          if (pbo) {
+            gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.readPixels(0, 0, RW, RH, gl.RGBA, gl.UNSIGNED_BYTE, 0); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+            fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
+          } else { gl.readPixels(0, 0, RW, RH, gl.RGBA, gl.UNSIGNED_BYTE, rbBytes); decode(); }
+        }
+        function pollRead() {
+          if (!fence) return;
+          var st = gl.clientWaitSync(fence, 0, 0);
+          if (st === gl.TIMEOUT_EXPIRED) return;
+          gl.deleteSync(fence); fence = null;
+          if (st === gl.WAIT_FAILED) return;
+          gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, rbBytes); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+          decode();
+        }
+        /* ease the shown field toward the last read (time-based, ~45 ms), so 3-frame reads look continuous */
+        function smoothVel(dt) {
+          var a = 1 - Math.exp(-dt / 0.045);
+          for (var i = 0; i < rbData.length; i++) { var d = rbTarget[i] - rbData[i]; rbData[i] = Math.abs(d) < 0.01 ? rbTarget[i] : rbData[i] + d * a; }
+        }
+        function cell(c, r, k) { c = c < 0 ? 0 : c >= RW ? RW - 1 : c; r = r < 0 ? 0 : r >= RH ? RH - 1 : r; return rbData[(r * RW + c) * 3 + k]; }
+        window.__fluidVel = rb ? {
+          w: RW, h: RH, data: rbData,
+          /* flow at a screen point, in CSS px per second, with the local curl */
+          sample: function (x, y) {
+            var gx = x / canvas.clientWidth * RW - 0.5, gy = y / canvas.clientHeight * RH - 0.5;
+            var c0 = Math.floor(gx), r0 = Math.floor(gy), fx = gx - c0, fy = gy - r0, out = { vx: 0, vy: 0, curl: 0 };
+            for (var k = 0; k < 3; k++) {
+              var a = cell(c0, r0, k), b = cell(c0 + 1, r0, k), c = cell(c0, r0 + 1, k), d = cell(c0 + 1, r0 + 1, k);
+              var v = (a + (b - a) * fx) + ((c + (d - c) * fx) - (a + (b - a) * fx)) * fy;
+              if (k === 0) out.vx = v; else if (k === 1) out.vy = v; else out.curl = v;
+            }
+            return out;
+          },
+          /* fastest flow inside a screen rectangle, in CSS px per second */
+          maxIn: function (l, t, r, b) {
+            var c0 = Math.max(0, Math.floor(l / canvas.clientWidth * RW)), c1 = Math.min(RW - 1, Math.floor(r / canvas.clientWidth * RW));
+            var r0 = Math.max(0, Math.floor(t / canvas.clientHeight * RH)), r1 = Math.min(RH - 1, Math.floor(b / canvas.clientHeight * RH)), m = 0;
+            for (var y = r0; y <= r1; y++) for (var x = c0; x <= c1; x++) { var o = (y * RW + x) * 3, s = rbData[o] * rbData[o] + rbData[o + 1] * rbData[o + 1]; if (s > m) m = s; }
+            return Math.sqrt(m);
+          }
+        } : null;
+
+        /* ---- dye: monochrome white ink, drifting between soft whites and greys ---- */
+        var PAL = [[1, 1, 1], [0.82, 0.82, 0.82], [0.95, 0.95, 0.95], [0.7, 0.7, 0.7], [0.9, 0.9, 0.9]];
+        function hue(t, mul) {
+          var x = (t * 0.00045) % PAL.length, i = Math.floor(x), f = x - i, a = PAL[i], b = PAL[(i + 1) % PAL.length];
+          f = f * f * (3 - 2 * f);
+          return [(a[0] + (b[0] - a[0]) * f) * mul, (a[1] + (b[1] - a[1]) * f) * mul, (a[2] + (b[2] - a[2]) * f) * mul];
+        }
+
+        /* ---- splats (x, y in CSS px from the top left; dx, dy as uv force) ---- */
+        function aspect() { return canvas.width / canvas.height; }
+        function radius(r) { var a = aspect(); return a > 1 ? r * a : r; }
+        function splat(x, y, dx, dy, col, rad) {
+          var u = x / canvas.clientWidth, v = 1 - y / canvas.clientHeight;
+          P.splat.bind();
+          gl.uniform1i(P.splat.u.uTarget, vel.read.attach(0));
+          gl.uniform1f(P.splat.u.aspectRatio, aspect());
+          gl.uniform2f(P.splat.u.point, u, v);
+          gl.uniform4f(P.splat.u.color, dx, dy, 0, 0);
+          gl.uniform1f(P.splat.u.radius, radius(rad));
+          blit(vel.write); vel.swap();
+          if (col) {
+            gl.uniform1i(P.splat.u.uTarget, dye.read.attach(0));
+            gl.uniform4f(P.splat.u.color, col[0], col[1], col[2], col[3] || 0);
+            blit(dye.write); dye.swap();
+          }
+        }
+        var TRAIL_COL = [0, 0, 0, 0];
+        function dX(d) { var a = aspect(); return a < 1 ? d * a : d; }
+        function dY(d) { var a = aspect(); return a > 1 ? d / a : d; }
+
+        /* ---- pointer ---- */
+        var ptr = { x: 0, y: 0, dx: 0, dy: 0, moved: false, seen: false }, bursts = [];
+        window.addEventListener("pointermove", function (e) {
+          if (ptr.seen) { ptr.dx += dX((e.clientX - ptr.x) / canvas.clientWidth); ptr.dy += dY(-(e.clientY - ptr.y) / canvas.clientHeight); ptr.moved = true; }
+          ptr.x = e.clientX; ptr.y = e.clientY; ptr.seen = true;
+        }, { passive: true });
+        window.addEventListener("pointerdown", function (e) { bursts.push({ x: e.clientX, y: e.clientY }); ptr.x = e.clientX; ptr.y = e.clientY; ptr.seen = true; }, { passive: true });
+        document.addEventListener("pointerleave", function () { ptr.seen = false; });
+
+        function inputs(now, dt) {
+          if (ptr.moved) {
+            ptr.moved = false;
+            splat(ptr.x, ptr.y, ptr.dx * CFG.FORCE, ptr.dy * CFG.FORCE, hue(now, CFG.COLOR), CFG.RADIUS / 100);
+            ptr.dx = ptr.dy = 0;
+          }
+          while (bursts.length) {
+            var b = bursts.shift(), k = reduce ? 0.3 : 1, nb = CFG.CLICK_MIN + Math.floor(Math.random() * (CFG.CLICK_MAX - CFG.CLICK_MIN + 1)), a0 = Math.random() * Math.PI * 2;
+            for (var i = 0; i < nb; i++) {
+              var a = a0 + i / nb * Math.PI * 2 + Math.random() * 0.4, r = 8;
+              splat(b.x + Math.cos(a) * r, b.y + Math.sin(a) * r, Math.cos(a) * 180 * k, -Math.sin(a) * 180 * k, hue(now + i * 400, CFG.COLOR * 1.2), CFG.RADIUS / 100 * 0.8);
+            }
+          }
+          /* the koi's trail: a faint, thin ribbon of white ink from the tail tip (and, softer, mid-body),
+             pushed gently backwards. Dye is laid per pixel travelled, so the ribbon has the same density at
+             any frame rate and any speed, and nothing is drawn while the fish is nearly still. It lives in the
+             dye's own channel and fades on koi.trail.fade, independently of the cursor ink. */
+          var K = window.__koi, T = window.CFG.koi.trail;
+          if (T && T.enabled && K && K.tail && K.speedPx !== undefined) {
+            var v = K.speedPx, ramp = Math.max(0, Math.min(1, (v - 18) / 50));
+            if (ramp > 0) {
+              var W = canvas.clientWidth, H = canvas.clientHeight, f60 = dt * 60, vf = v / 60, sp = Math.hypot(K.vx, K.vy) || 1;
+              var ux = K.vx / sp, uy = K.vy / sp, rad = Math.max(0.00005, +T.radius / 100);
+              var fk = CFG.FORCE * (+T.force) * ramp * vf * f60 * (reduce ? 0.5 : 1);
+              var fx = dX(-ux / W) * fk, fy = dY(uy / H) * fk;
+              TRAIL_COL[3] = (+T.intensity) * ramp * (v * dt) / 5 * (reduce ? 0.6 : 1);
+              splat(K.tail.x, K.tail.y, fx, fy, TRAIL_COL, rad);
+              if (T.midBody && K.mid) { TRAIL_COL[3] *= 0.25; splat(K.mid.x, K.mid.y, fx * 0.5, fy * 0.5, TRAIL_COL, rad * 0.8); }
+            }
+          }
+        }
+
+        /* ---- one simulation step ---- */
+        function step(dt) {
+          gl.disable(gl.BLEND);
+          var s = P.curl; s.bind();
+          gl.uniform2f(s.u.texelSize, vel.tx, vel.ty); gl.uniform1i(s.u.uVelocity, vel.read.attach(0)); blit(curlF);
+
+          s = P.vorticity; s.bind();
+          gl.uniform2f(s.u.texelSize, vel.tx, vel.ty); gl.uniform1i(s.u.uVelocity, vel.read.attach(0)); gl.uniform1i(s.u.uCurl, curlF.attach(1));
+          gl.uniform1f(s.u.curl, CFG.CURL); gl.uniform1f(s.u.dt, dt); blit(vel.write); vel.swap();
+
+          s = P.divergence; s.bind();
+          gl.uniform2f(s.u.texelSize, vel.tx, vel.ty); gl.uniform1i(s.u.uVelocity, vel.read.attach(0)); blit(divg);
+
+          s = P.clear; s.bind();
+          gl.uniform1i(s.u.uTexture, pres.read.attach(0)); gl.uniform1f(s.u.value, CFG.PRESSURE); blit(pres.write); pres.swap();
+
+          s = P.pressure; s.bind();
+          gl.uniform2f(s.u.texelSize, vel.tx, vel.ty); gl.uniform1i(s.u.uDivergence, divg.attach(0));
+          for (var i = 0; i < CFG.ITER; i++) { gl.uniform1i(s.u.uPressure, pres.read.attach(1)); blit(pres.write); pres.swap(); }
+
+          s = P.gradient; s.bind();
+          gl.uniform2f(s.u.texelSize, vel.tx, vel.ty); gl.uniform1i(s.u.uPressure, pres.read.attach(0)); gl.uniform1i(s.u.uVelocity, vel.read.attach(1));
+          blit(vel.write); vel.swap();
+
+          s = P.advection; s.bind();
+          gl.uniform2f(s.u.texelSize, vel.tx, vel.ty);
+          if (!linear) gl.uniform2f(s.u.dyeTexelSize, vel.tx, vel.ty);
+          var vid = vel.read.attach(0);
+          gl.uniform1i(s.u.uVelocity, vid); gl.uniform1i(s.u.uSource, vid);
+          gl.uniform1f(s.u.dt, dt); gl.uniform1f(s.u.dissipation, CFG.VEL_DISS); gl.uniform1f(s.u.dissipationA, CFG.VEL_DISS);
+          blit(vel.write); vel.swap();
+
+          if (!linear) gl.uniform2f(s.u.dyeTexelSize, dye.tx, dye.ty);
+          gl.uniform1i(s.u.uVelocity, vel.read.attach(0)); gl.uniform1i(s.u.uSource, dye.read.attach(1));
+          gl.uniform1f(s.u.dissipation, CFG.DYE_DISS); gl.uniform1f(s.u.dissipationA, CFG.TRAIL_DISS);
+          blit(dye.write); dye.swap();
+        }
+        function render() {
+          gl.disable(gl.BLEND);
+          P.display.bind();
+          gl.uniform2f(P.display.u.texelSize, dye.tx, dye.ty);
+          gl.uniform1i(P.display.u.uTexture, dye.read.attach(0));
+          gl.uniform3f(P.display.u.uInk, CFG.INK[0], CFG.INK[1], CFG.INK[2]);
+          blit(null);
+        }
+
+        /* ---- runs inside the page's single loop (paused while the tab is hidden) ---- */
+        var alive = true, frameN = 0;
+        window.__loop.add(20, function (now, dt) {
+          if (!alive) return;
+          var w = want();
+          CFG.Q = w.q;
+          if (w.SIM !== CFG.SIM || w.DYE !== CFG.DYE || w.DPR !== CFG.DPR) {
+            CFG.SIM = w.SIM; CFG.DYE = w.DYE; CFG.DPR = w.DPR;
+            sizeCanvas(); try { initFBOs(); } catch (e) { alive = false; fail(); return; }
+          } else if (sizeCanvas()) { try { initFBOs(); } catch (e) { alive = false; fail(); return; } }
+          syncCFG();
+          if (rb) pollRead();
+          inputs(now, dt);
+          step(dt);
+          render();
+          if (rb && frameN % CFG.Q.readEvery === 0) kickRead();
+          if (rb) smoothVel(dt);
+          frameN++;
+        });
+        canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); alive = false; fail(); });
+
+        window.__fluid = {
+          ok: true,
+          splat: function (x, y, dxPx, dyPx, mul) { splat(x, y, dX(dxPx / canvas.clientWidth) * CFG.FORCE, dY(-dyPx / canvas.clientHeight) * CFG.FORCE, hue(performance.now(), CFG.COLOR * (mul || 1)), CFG.RADIUS / 100); }
+        };
+      })();
+    </script>
+    <script>
+      /* ================================================================
+         PROJECTS come from CFG.projects (edit them in admin.html):
+           title, year, category, color (its hue tints the art),
+           description, details[] (extra paragraphs), role, tools[],
+           image (optional: URL, relative path or data URL),
+           link + linkLabel (optional)
+         ================================================================ */
+      var PROJECTS = (window.CFG.projects || []).map(function (p) {
+        var tools = Array.isArray(p.tools) ? p.tools.join(", ") : (p.tools || "");
+        return {
+          title: p.title || "", year: p.year || "", type: p.category || "", hue: window.__cu.hue(p.color || "#00d5ff"),
+          summary: p.description || "", details: (p.details || []).filter(function (d) { return d && String(d).trim(); }),
+          role: p.role || "", tools: tools, image: p.image || "",
+          link: p.link ? { href: p.link, label: p.linkLabel || "" } : null
+        };
+      });
+      var UI = window.CFG.texts.ui;
+
+      (function () {
+        var gallery = document.getElementById("x-gallery");
+        var overlay = document.getElementById("x-overlay");
+        var panel = document.getElementById("x-panel");
+        var fade = document.getElementById("x-p-fade");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var current = 0, lastTile = null, tiles = [];
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+        /* A small ring-of-ripples SVG drawn over each project's art */
+        function ripples(seed) {
+          var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+          svg.setAttribute("viewBox", "0 0 400 300"); svg.setAttribute("aria-hidden", "true");
+          var cx = 90 + ((seed * 73) % 220), cy = 70 + ((seed * 41) % 160);
+          for (var i = 1; i <= 4; i++) {
+            var c = document.createElementNS(NS, "circle");
+            c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", i * 26);
+            c.setAttribute("fill", "none"); c.setAttribute("stroke", "rgba(235,253,255," + (0.5 / i).toFixed(2) + ")");
+            c.setAttribute("stroke-width", "1"); svg.appendChild(c);
+          }
+          return svg;
+        }
+        function paintArt(el, p, i) {
+          el.style.setProperty("--h", p.hue);
+          el.setAttribute("data-num", pad(i + 1));
+          el.innerHTML = "";
+          if (p.image) {
+            el.classList.add("has-img");
+            var im = document.createElement("img"); im.src = p.image; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+            el.appendChild(im);
+          } else {
+            el.classList.remove("has-img");
+            el.appendChild(ripples(i + 1));
+          }
+        }
+
+        PROJECTS.forEach(function (p, i) {
+          var tile = document.createElement("button");
+          tile.type = "button"; tile.className = "x-tile";
+          tile.style.setProperty("--h", p.hue);
+          tile.setAttribute("aria-label", (UI.openProject || "") + p.title);
+          var art = document.createElement("div"); art.className = "x-art"; paintArt(art, p, i);
+          var body = document.createElement("div"); body.className = "x-tile__body";
+          var num = document.createElement("span"); num.className = "x-tile__num"; num.textContent = pad(i + 1) + " · " + p.year;
+          var title = document.createElement("span"); title.className = "x-tile__title"; title.textContent = p.title;
+          var meta = document.createElement("span"); meta.className = "x-tile__meta"; meta.textContent = p.type;
+          body.appendChild(num); body.appendChild(title); body.appendChild(meta);
+          var glare = document.createElement("span"); glare.className = "x-tile__glare";
+          tile.appendChild(art); tile.appendChild(body); tile.appendChild(glare);
+          if (!reduce) {
+            tile.addEventListener("pointermove", function (e) {
+              var r = tile.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+              tile.style.setProperty("--rx", ((0.5 - py) * 14).toFixed(2) + "deg");
+              tile.style.setProperty("--ry", ((px - 0.5) * 18).toFixed(2) + "deg");
+              tile.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+              tile.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+            });
+            tile.addEventListener("pointerleave", function () { tile.style.setProperty("--rx", "0deg"); tile.style.setProperty("--ry", "0deg"); });
+          }
+          tile.addEventListener("click", function () { open(i, tile); });
+          gallery.appendChild(tile); tiles.push(tile);
+        });
+
+        function fill(i) {
+          var p = PROJECTS[i];
+          current = i;
+          panel.style.setProperty("--h", p.hue);
+          paintArt(document.getElementById("x-p-art"), p, i);
+          document.getElementById("x-p-count").textContent = pad(i + 1) + " / " + pad(PROJECTS.length);
+          document.getElementById("x-p-meta").textContent = [p.year, p.type].filter(Boolean).join(" · ");
+          document.getElementById("x-p-title").textContent = p.title;
+          document.getElementById("x-p-summary").textContent = p.summary;
+          var d = document.getElementById("x-p-details"); d.innerHTML = "";
+          (p.details || []).forEach(function (t) { var el = document.createElement("p"); el.textContent = t; el.style.marginTop = "10px"; d.appendChild(el); });
+          var f = document.getElementById("x-p-facts"); f.innerHTML = "";
+          [[UI.role, p.role], [UI.tools, p.tools], [UI.year, p.year]].forEach(function (row) {
+            if (!row[1]) return;
+            var dt = document.createElement("dt"); dt.textContent = row[0];
+            var dd = document.createElement("dd"); dd.textContent = row[1];
+            f.appendChild(dt); f.appendChild(dd);
+          });
+          if (p.link && p.link.href) {
+            var dt2 = document.createElement("dt"); dt2.textContent = UI.link;
+            var dd2 = document.createElement("dd"); var a = document.createElement("a");
+            a.className = "link"; a.href = p.link.href; a.target = "_blank"; a.rel = "noopener"; a.textContent = p.link.label || p.link.href;
+            dd2.appendChild(a); f.appendChild(dt2); f.appendChild(dd2);
+          }
+        }
+
+        function open(i, fromEl) {
+          lastTile = fromEl || tiles[i];
+          fill(i);
+          overlay.hidden = false;
+          document.body.style.overflow = "hidden";
+          if (!reduce && fromEl) {
+            /* Expand from the card: start the panel at the card's rectangle, then release it */
+            var pr = panel.getBoundingClientRect(), r = fromEl.getBoundingClientRect();
+            panel.style.transition = "none";
+            panel.style.transformOrigin = "top left";
+            panel.style.transform = "translate(" + (r.left - pr.left) + "px," + (r.top - pr.top) + "px) scale(" + (r.width / pr.width) + "," + (r.height / pr.height) + ")";
+            panel.style.opacity = "0.3";
+            void panel.offsetWidth;
+            panel.style.transition = "transform 560ms var(--ease-out), opacity 360ms var(--ease-out)";
+            panel.style.transform = ""; panel.style.opacity = "";
+          }
+          requestAnimationFrame(function () { overlay.classList.add("is-open"); });
+          document.getElementById("x-p-close").focus();
+        }
+        function close() {
+          if (overlay.hidden) return;
+          overlay.classList.remove("is-open");
+          panel.style.transition = "transform 260ms var(--ease-out), opacity 260ms";
+          panel.style.transform = "scale(0.96)"; panel.style.opacity = "0";
+          setTimeout(function () {
+            overlay.hidden = true; panel.style.transform = ""; panel.style.opacity = ""; panel.style.transition = "";
+            document.body.style.overflow = "";
+            if (lastTile) lastTile.focus();
+          }, reduce ? 0 : 260);
+        }
+        function step(dir) {
+          if (!PROJECTS.length) return;
+          var n = (current + dir + PROJECTS.length) % PROJECTS.length;
+          lastTile = tiles[n];
+          if (reduce) { fill(n); return; }
+          fade.classList.add("is-swap");
+          setTimeout(function () { fill(n); fade.classList.remove("is-swap"); }, 200);
+        }
+        document.getElementById("x-p-close").addEventListener("click", close);
+        document.getElementById("x-p-prev").addEventListener("click", function () { step(-1); });
+        document.getElementById("x-p-next").addEventListener("click", function () { step(1); });
+        overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+        document.addEventListener("keydown", function (e) {
+          if (overlay.hidden) return;
+          if (e.key === "Escape") { e.preventDefault(); close(); }
+          else if (e.key === "ArrowRight") step(1);
+          else if (e.key === "ArrowLeft") step(-1);
+          else if (e.key === "Tab") {
+            var f = panel.querySelectorAll("button, a[href]"), first = f[0], last = f[f.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+
+        /* Highlight the nav link of the section in view */
+        var links = document.querySelectorAll(".x-nav a");
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (!en.isIntersecting) return;
+              links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
+            });
+          }, { rootMargin: "-45% 0px -50% 0px" });
+          document.querySelectorAll("main section[id]").forEach(function (s) { io.observe(s); });
+        }
+      })();
+    </script>
+    <script>
+      /* ================================================================
+         Water: glowing additive ink + a procedural koi + custom cursor.
+         Ink lives in a low-res offscreen buffer (1/4 size), drawn with
+         'lighter' blending; trails fade with destination-out; particles
+         drift on a curl-noise field. Clicks drop ink and send ripples.
+         ================================================================ */
+      (function () {
+        var cvs = document.getElementById("x-water"), ctx = cvs.getContext("2d");
+        var ink = document.createElement("canvas"), ictx = ink.getContext("2d");
+        var kcv = document.createElement("canvas"), kctx = kcv.getContext("2d");
+        var bcv = document.createElement("canvas"), bctx = bcv.getContext("2d");
+        /* the koi gets its own visible canvas: plain source-over, no blend mode, no blur */
+        var kview = document.createElement("canvas"), vctx = kview.getContext("2d");
+        kview.setAttribute("aria-hidden", "true");
+        kview.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:41;pointer-events:none;display:block;";
+        cvs.parentNode.insertBefore(kview, cvs.nextSibling);
+        var canFilter = typeof ctx.filter === "string";
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var SCALE = 0.25, W = 0, H = 0, DPR = 1, K = 1, koiBox = null;
+        /* when the WebGL fluid runs, it carries the ink: the 2D blooms and rings stay off (they are the fallback) */
+        function FL() { return !!(window.__fluid && window.__fluid.ok); }
+
+        /* pixel ratio capped at 1.5 (1.25 / 1 on the medium / low presets) */
+        function wantDPR() { return Math.min(window.devicePixelRatio || 1, window.__loop.quality().koiDPR); }
+        function resize() {
+          DPR = wantDPR();
+          W = window.innerWidth; H = window.innerHeight;
+          cvs.width = Math.round(W * DPR); cvs.height = Math.round(H * DPR);
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          kview.width = cvs.width; kview.height = cvs.height; koiBox = null;
+          bcv.width = Math.max(1, Math.round(W)); bcv.height = Math.max(1, Math.round(H));
+          ink.width = Math.max(1, Math.ceil(W * SCALE)); ink.height = Math.max(1, Math.ceil(H * SCALE));
+          K = Math.max(0.6, Math.min(1.15, W / 1400));
+          pads = null;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        /* ---- noise: 2D value noise and its curl ---- */
+        function hash(i, j) {
+          var h = (Math.imul(i, 374761393) + Math.imul(j, 668265263)) | 0;
+          h = Math.imul(h ^ (h >>> 13), 1274126177);
+          return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+        }
+        function vnoise(x, y) {
+          var i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j;
+          var u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+          var a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
+          return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+        }
+        function curl(x, y, t) {
+          var s = 0.0035, e = 0.5, X = x * s, Y = y * s + t;
+          var dy = vnoise(X, Y + e) - vnoise(X, Y - e);
+          var dx = vnoise(X + e, Y) - vnoise(X - e, Y);
+          return [dy, -dx];
+        }
+
+        /* ---- glowing ink sprites, cached by hue ---- */
+        var sprites = {};
+        function sprite(h) {
+          h = Math.round(h / 8) * 8;
+          if (sprites[h]) return sprites[h];
+          var s = document.createElement("canvas"); s.width = s.height = 64;
+          var g = s.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+          gr.addColorStop(0, "hsla(" + h + ",100%,72%,1)");
+          gr.addColorStop(0.35, "hsla(" + h + ",100%,55%,0.45)");
+          gr.addColorStop(1, "hsla(" + h + ",100%,45%,0)");
+          g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+          return (sprites[h] = s);
+        }
+
+        /* ---- particles ---- */
+        var parts = [], MAX = reduce ? 300 : 900;
+        function emit(x, y, vx, vy, n, hue, spread, size) {
+          for (var i = 0; i < n; i++) {
+            if (parts.length >= MAX) parts.shift();
+            var a = Math.random() * Math.PI * 2, sp = Math.random() * spread;
+            var life = 60 + Math.random() * 90;
+            parts.push({ x: x, y: y, vx: vx + Math.cos(a) * sp, vy: vy + Math.sin(a) * sp, life: life, max: life, size: (size || 46) * (0.6 + Math.random() * 0.8) * K, hue: hue + (Math.random() * 24 - 12) });
+          }
+        }
+
+        /* ---- pointer ---- */
+        var mouse = { x: W * 0.62, y: H * 0.45, px: W * 0.62, py: H * 0.45, active: false, last: -1e9 };
+        var ripples = [], lure = null, t0 = performance.now();
+        function inkHue(t) { return 192 + 38 * Math.sin(t * 0.00025) + 18 * Math.sin(t * 0.00061); }
+        /* ---- ink blooms: soft circles that swell, drift on curl noise and fade over 4-6 s ---- */
+        var BLOOM_RGB = ["18,110,120", "86,52,150", "140,34,104", "160,98,30", "28,86,112"];
+        var blooms = [], BMAX = reduce ? 90 : 280, lastBloom = 0;
+        function bloomCluster(x, y, n, rMin, rMax, aMin, aMax, spread, palette) {
+          if (FL()) return;
+          var now = performance.now();
+          for (var i = 0; i < n; i++) {
+            if (blooms.length >= BMAX) blooms.shift();
+            var ang = Math.random() * Math.PI * 2, d = Math.random() * spread;
+            blooms.push({
+              x: x + Math.cos(ang) * d, y: y + Math.sin(ang) * d,
+              vx: Math.cos(ang) * Math.random() * 0.4, vy: Math.sin(ang) * Math.random() * 0.4,
+              r0: rMin + Math.random() * (rMax - rMin), a0: aMin + Math.random() * (aMax - aMin),
+              born: now, dur: 4000 + Math.random() * 2000,
+              rgb: (palette || BLOOM_RGB)[Math.floor(Math.random() * (palette || BLOOM_RGB).length)]
+            });
+          }
+        }
+        window.addEventListener("pointermove", function (e) {
+          var now = performance.now();
+          mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; mouse.last = now;
+          if (now - lastBloom > (reduce ? 220 : 80)) {
+            lastBloom = now;
+            bloomCluster(e.clientX, e.clientY, reduce ? 2 : 4 + Math.floor(Math.random() * 3), 16, 64, 0.025, 0.07, 28);
+          }
+        }, { passive: true });
+        /* cursor ripples: thin rings every ~60ms of movement, shared on window for the koi and text */
+        var curRip = window.__ripples = [], lastRip = 0;
+        window.addEventListener("pointermove", function (e) {
+          var now = performance.now();
+          if (reduce || now - lastRip < 60) return;
+          lastRip = now;
+          if (curRip.length > 40) curRip.shift();
+          curRip.push({ x: e.clientX, y: e.clientY, r: 2, life: 1, born: now });
+        }, { passive: true });
+        window.addEventListener("pointerdown", function (e) {
+          var now = performance.now(), h = inkHue(now);
+          bloomCluster(e.clientX, e.clientY, reduce ? 5 : 8 + Math.floor(Math.random() * 4), 26, 96, 0.05, 0.12, 46);
+          if (!reduce && !FL()) { ripples.push({ x: e.clientX, y: e.clientY, r: 4, life: 1, h: h }); ripples.push({ x: e.clientX, y: e.clientY, r: 0, life: 1.25, h: h + 30 }); }
+          lure = { x: e.clientX, y: e.clientY, until: now + 1600 };
+        }, { passive: true });
+        document.addEventListener("pointerleave", function () { mouse.active = false; });
+
+        /* ---- koi: a chain of spine points steered toward the cursor ---- */
+        /* Sized to the viewport: ~30% of its width long (min 220px), tail included. */
+        var N = 30;
+        function KC() { return window.CFG.koi; }
+        function koiSize() {
+          var kc = KC(), L = Math.max(+kc.minPx, W * kc.sizeVw / 100);
+          return { L: L, seg: (L * 0.76) / (N - 1), mw: L * 0.1 };
+        }
+        var koi = { pts: [], ang: 0, speed: 1, phase: 0, flick: 0, startle: 0, fleeAng: 0, mx: null, my: null, vx: 0, vy: 0, turnV: 0, speedPx: 0, tail: { x: 0, y: 0 }, mid: { x: 0, y: 0 } };
+        (function () { var s0 = koiSize().seg; for (var i = 0; i < N; i++) koi.pts.push({ x: W * 0.5 - i * s0, y: H * 0.5 }); })();
+        window.__koi = koi;
+
+        /* ---- easter egg: poke the koi for a flip-turn and a line ---- */
+        /* poke lines, idle lines and the still-mouse line come from CFG.bubbles */
+        function BC() { return window.CFG.bubbles; }
+        /* a shuffled bag per pool: no repeats until the pool is used up, and never the same line twice in a row */
+        function bag(list) {
+          var q = [], last = null;
+          return function () {
+            if (!q.length) {
+              q = (list() || []).filter(function (s) { return s && String(s).trim(); });
+              if (!q.length) return null;
+              for (var i = q.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = q[i]; q[i] = q[j]; q[j] = t; }
+              if (q.length > 1 && q[q.length - 1] === last) { var t2 = q[0]; q[0] = q[q.length - 1]; q[q.length - 1] = t2; }
+            }
+            return (last = q.pop());
+          };
+        }
+        var nextPoke = bag(function () { return BC().pokeLines; }), nextIdle = bag(function () { return BC().idleLines; });
+        var bubble = document.getElementById("x-bubble"), bubbleUntil = 0;
+        /* the bubble appears where the head is at that moment and stays put */
+        function say(line, now) {
+          if (!bubble || !line) return;
+          var mw = koiSize().mw, B = BC();
+          bubble.classList.remove("is-on"); bubble.textContent = line;
+          var h = koi.pts[0], bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+          var x = Math.max(8, Math.min(W - bw - 8, h.x - bw / 2)), y = h.y - mw - bh - 14;
+          if (y < 8) y = h.y + mw + 14;
+          y = Math.max(8, Math.min(H - bh - 8, y));
+          bubble.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+          void bubble.offsetWidth; bubble.classList.add("is-on");
+          bubbleUntil = now + Math.max(B.minDuration * 1000, B.baseDuration * 1000 + B.perCharMs * line.length);
+        }
+        function bubbleBusy(now) { return !!bubble && (now < bubbleUntil || bubble.classList.contains("is-on")); }
+        function canTalk(now) { return document.visibilityState === "visible" && !bubbleBusy(now); }
+        /* unprompted lines: the first ~8s in, then every 18-30s; a busy bubble pushes it back a few seconds */
+        function idleGap() { var B = BC(), a = Math.max(1, +B.idleMin), b = Math.max(a, +B.idleMax); return (a + Math.random() * (b - a)) * 1000; }
+        function idleTalk(delay) {
+          setTimeout(function () {
+            var now = performance.now();
+            if (document.visibilityState !== "visible") { idleTalk(idleGap()); return; }
+            if (bubbleBusy(now)) { idleTalk(4000); return; }
+            say(nextIdle(), now);
+            idleTalk(idleGap());
+          }, delay);
+        }
+        idleTalk(Math.max(0, +BC().idleFirstDelay) * 1000);
+        /* a special line after 20s without the mouse moving, once per still spell */
+        var lastMove = performance.now(), saidAsleep = false;
+        window.addEventListener("pointermove", function () { lastMove = performance.now(); saidAsleep = false; }, { passive: true });
+        window.addEventListener("pointerdown", function () { lastMove = performance.now(); saidAsleep = false; }, { passive: true });
+        setInterval(function () {
+          var now = performance.now();
+          var B = BC();
+          if (B.stillSeconds > 0 && B.stillLine && !saidAsleep && now - lastMove > B.stillSeconds * 1000 && canTalk(now)) { saidAsleep = true; say(B.stillLine, now); }
+        }, 1000);
+        document.addEventListener("pointerdown", function (e) {
+          var mw = koiSize().mw, hitK = false;
+          for (var i = 0; i < N && !hitK; i++) {
+            var p = koi.pts[i];
+            if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < hwAt(i / (N - 1)) * mw + 10) hitK = true;
+          }
+          if (!hitK) return;
+          var now = performance.now();
+          koi.spinUntil = now + (reduce ? 900 : 650); koi.spinDir = Math.random() < 0.5 ? -1 : 1; koi.flick = 1;
+          say(nextPoke(), now);
+        });
+        function placeBubble(now) {
+          if (bubble && now > bubbleUntil && bubble.classList.contains("is-on")) bubble.classList.remove("is-on");
+        }
+
+        /* soft brush dabs, cached by color */
+        var dabs = {};
+        function dab(rgb) {
+          if (dabs[rgb]) return dabs[rgb];
+          var s = document.createElement("canvas"); s.width = s.height = 64;
+          var g = s.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+          gr.addColorStop(0, "rgba(" + rgb + ",1)"); gr.addColorStop(0.45, "rgba(" + rgb + ",0.5)"); gr.addColorStop(1, "rgba(" + rgb + ",0)");
+          g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+          return (dabs[rgb] = s);
+        }
+        function stamp(c, img, x, y, r, a) { if (r <= 0.5) return; c.globalAlpha = a; c.drawImage(img, x - r, y - r, r * 2, r * 2); }
+
+        /* triangular crosshatch: 60deg, 120deg and horizontal lines */
+        var hatch = (function () {
+          var w = 14, h = Math.round(w * Math.sqrt(3)), s = document.createElement("canvas"); s.width = w; s.height = h;
+          var g = s.getContext("2d"); g.strokeStyle = "rgba(4,10,24,1)"; g.lineWidth = 1;
+          g.beginPath();
+          g.moveTo(0, 0.5); g.lineTo(w, 0.5); g.moveTo(0, h / 2 + 0.5); g.lineTo(w, h / 2 + 0.5);
+          for (var o = -w; o <= w; o += w) { g.moveTo(o, 0); g.lineTo(o + w, h); g.moveTo(o + w, 0); g.lineTo(o, h); }
+          g.stroke();
+          return kctx.createPattern(s, "repeat");
+        })();
+
+        /* ---- glowing ink lily pads: pre-rendered once per size, slowly turning, half off the edges ---- */
+        var pads = null;
+        var PAD_DEFS = [
+          { xf: 0.97, yf: 0.16, rf: 0.24, a: "46,230,176", b: "138,92,255", spin: 0.000045, rot: 0.6 },
+          { xf: 0.02, yf: 0.8, rf: 0.2, a: "138,92,255", b: "63,240,255", spin: -0.00003, rot: 2.4 },
+          { xf: 0.86, yf: 1.03, rf: 0.15, a: "46,230,176", b: "63,240,255", spin: 0.00006, rot: 4.1 }
+        ];
+        function makePad(R, A, B, seed) {
+          var size = Math.ceil(R * 2.3), cx = size / 2, s = document.createElement("canvas"); s.width = s.height = size;
+          var g = s.getContext("2d"), notch = 0.2, i;
+          g.globalCompositeOperation = "lighter";
+          for (i = 0; i < 150; i++) {
+            var h1 = hash(seed * 1000 + i, 1), h2 = hash(seed * 1000 + i, 2), h3 = hash(seed * 1000 + i, 3);
+            var th = notch + h1 * (Math.PI * 2 - notch * 2), rr = Math.sqrt(h2) * R * 0.9;
+            stamp(g, dab(i % 3 ? A : B), cx + Math.cos(th) * rr, cx + Math.sin(th) * rr, R * (0.08 + h3 * 0.16), 0.05 + h3 * 0.08);
+          }
+          /* veins */
+          for (i = 0; i < 20; i++) {
+            var va = notch + 0.12 + (i / 19) * (Math.PI * 2 - notch * 2 - 0.24), bend = (hash(seed + i, 4) - 0.5) * 0.25;
+            g.beginPath(); g.moveTo(cx, cx);
+            g.quadraticCurveTo(cx + Math.cos(va + bend) * R * 0.5, cx + Math.sin(va + bend) * R * 0.5, cx + Math.cos(va) * R * 0.93, cx + Math.sin(va) * R * 0.93);
+            g.strokeStyle = "rgba(220,255,250,0.13)"; g.lineWidth = 1.2; g.globalAlpha = 1; g.stroke();
+          }
+          /* rim */
+          g.beginPath(); g.arc(cx, cx, R * 0.95, notch, Math.PI * 2 - notch);
+          g.strokeStyle = "rgba(" + A + ",0.28)"; g.lineWidth = 2; g.shadowColor = "rgba(" + A + ",0.9)"; g.shadowBlur = 16; g.stroke(); g.shadowBlur = 0;
+          /* cut the notch */
+          g.globalCompositeOperation = "destination-out";
+          g.beginPath(); g.moveTo(cx, cx); g.arc(cx, cx, R * 1.2, -notch, notch); g.closePath(); g.fill();
+          /* hatch */
+          g.globalCompositeOperation = "source-atop"; g.globalAlpha = 0.14; g.fillStyle = hatch; g.fillRect(0, 0, size, size);
+          return s;
+        }
+        function drawPads(c, now) {
+          if (!pads) {
+            var base = Math.min(1100, Math.max(W, H)) * 0.8;
+            pads = PAD_DEFS.map(function (d, n) { return makePad(Math.max(60, d.rf * base), d.a, d.b, n + 1); });
+          }
+          c.globalCompositeOperation = "lighter";
+          PAD_DEFS.forEach(function (d, n) {
+            var img = pads[n], sz = img.width;
+            c.save(); c.translate(d.xf * W, d.yf * H + Math.sin(now * 0.0004 + n) * 6);
+            c.rotate(d.rot + (reduce ? 0 : now * d.spin));
+            c.globalAlpha = 0.8; c.drawImage(img, -sz / 2, -sz / 2); c.restore();
+          });
+          c.globalAlpha = 1;
+        }
+
+        function updateKoi(f, now) {
+          var kc = KC(), ks = koiSize(), seg = ks.seg, S = seg / 9, head = koi.pts[0], tx, ty;
+          /* its own lazy path: slowly changing random waypoints, with occasional glides */
+          var mX = Math.min(W * 0.12, 140), mY = Math.min(H * 0.12, 120);
+          if (!koi.wp || now > koi.wpUntil || Math.hypot(koi.wp.x - head.x, koi.wp.y - head.y) < ks.mw * 2.5) {
+            var tries = 0, nx, ny;
+            do { nx = mX + Math.random() * (W - 2 * mX); ny = mY + Math.random() * (H - 2 * mY); tries++; }
+            while (tries < 6 && Math.hypot(nx - head.x, ny - head.y) < Math.min(W, H) * 0.35);
+            koi.wp = { x: nx, y: ny }; koi.wpUntil = now + kc.wanderMin * 1000 + Math.random() * Math.max(0, kc.wanderMax - kc.wanderMin) * 1000;
+            if (Math.random() < 0.3) koi.glideUntil = now + 1500 + Math.random() * 1800;
+          }
+          var dr = now * 0.0004;
+          tx = koi.wp.x + Math.sin(dr * 1.3) * W * 0.06; ty = koi.wp.y + Math.cos(dr) * H * 0.06;
+          /* soft turn-back near edges */
+          var hx = head.x + Math.cos(koi.ang) * ks.mw * 4, hy = head.y + Math.sin(koi.ang) * ks.mw * 4;
+          if (hx < mX * 0.5 || hx > W - mX * 0.5 || hy < mY * 0.5 || hy > H - mY * 0.5) { tx = W / 2; ty = H / 2; }
+          var gliding = now < (koi.glideUntil || 0);
+          /* startle: a fast cursor within 80px of the head makes the koi dart away with a tail flick */
+          var scared = now < koi.startle;
+          if (kc.startle && koi.mx !== null && mouse.active && !scared) {
+            var mv = Math.hypot(mouse.x - koi.mx, mouse.y - koi.my) / f;
+            if (mv > 14 && Math.hypot(mouse.x - head.x, mouse.y - head.y) < kc.startleRadius) {
+              koi.startle = now + 1100; koi.flick = 1; scared = true;
+              koi.fleeAng = Math.atan2(head.y - mouse.y, head.x - mouse.x);
+            }
+          }
+          koi.mx = mouse.x; koi.my = mouse.y;
+          if (scared) {
+            tx = Math.max(W * 0.08, Math.min(W * 0.92, head.x + Math.cos(koi.fleeAng) * 420 * kc.startleStrength));
+            ty = Math.max(H * 0.08, Math.min(H * 0.92, head.y + Math.sin(koi.fleeAng) * 420 * kc.startleStrength));
+          }
+          var dx = tx - head.x, dy = ty - head.y, dist = Math.hypot(dx, dy);
+          var want = Math.atan2(dy, dx), diff = Math.atan2(Math.sin(want - koi.ang), Math.cos(want - koi.ang));
+          var spinning = now < (koi.spinUntil || 0);
+          /* turning: angular velocity eases toward its target and is capped a little lower than before, so
+             the fish banks into turns instead of snapping; all rates are per 60 Hz frame, scaled by f */
+          var turn = scared ? 0.16 : +kc.turnRate * 0.85;
+          if (spinning) koi.ang += koi.spinDir * (Math.PI * 2 / ((reduce ? 900 : 650) / 16.67)) * f;
+          else {
+            var wantV = scared ? Math.max(-turn, Math.min(turn, diff)) : Math.max(-turn, Math.min(turn, diff * 0.07));
+            koi.turnV += (wantV - koi.turnV) * ease(scared ? 0.5 : 0.06, f);
+            koi.ang += koi.turnV * f;
+          }
+          var target = scared ? 10 * S * Math.max(0.2, kc.startleStrength) : (gliding ? 0.9 * S : Math.min(2.6 * S, 1.2 * S + dist * 0.004)) * kc.speed;
+          if (reduce) target *= 0.5;
+          if (spinning) target = 4 * S;
+          koi.speed += (target - koi.speed) * ease(scared || spinning ? 0.22 : 0.04, f);
+          koi.flick = Math.max(0, koi.flick - 0.022 * f);
+          koi.phase += (0.07 + koi.speed / S * 0.035 + koi.flick * 0.22) * f;
+          var heading = koi.ang + Math.sin(koi.phase) * 0.04;
+          /* velocity follows the heading with a slight lag: silkier curves, no jitter */
+          var ve = ease(scared || spinning ? 0.6 : 0.3, f);
+          koi.vx += (Math.cos(heading) * koi.speed - koi.vx) * ve; koi.vy += (Math.sin(heading) * koi.speed - koi.vy) * ve;
+          koi.speedPx = Math.hypot(koi.vx, koi.vy) * 60;
+          head.x += koi.vx * f; head.y += koi.vy * f;
+          koi.mw = ks.mw;
+          for (var i = 1; i < N; i++) {
+            var p = koi.pts[i], q = koi.pts[i - 1], ex = p.x - q.x, ey = p.y - q.y, d = Math.hypot(ex, ey) || 1;
+            p.x = q.x + ex / d * seg; p.y = q.y + ey / d * seg;
+          }
+          /* brief sideways wobble when a cursor ripple ring or the cursor crosses the body */
+          var hitR = ks.mw * 0.8, hit = false, rs = window.__ripples || [];
+          for (var k = 2; k < N && !hit; k += 3) {
+            var bp = koi.pts[k];
+            if (mouse.active && Math.hypot(mouse.x - bp.x, mouse.y - bp.y) < hitR) hit = true;
+            for (var m = 0; m < rs.length && !hit; m++) if (Math.abs(Math.hypot(rs[m].x - bp.x, rs[m].y - bp.y) - rs[m].r) < hitR * 0.5) hit = true;
+          }
+          if (hit) koi.wob = Math.min(1, (koi.wob || 0) + 0.12 * f);
+          koi.wob = Math.max(0, (koi.wob || 0) - 0.02 * f);
+          if (koi.wob > 0.01 && !reduce) {
+            koi.wph = (koi.wph || 0) + 0.35 * f;
+            for (i = 2; i < N; i++) {
+              var a0 = koi.pts[i - 1], b0 = koi.pts[i], wx = b0.x - a0.x, wy = b0.y - a0.y, wl = Math.hypot(wx, wy) || 1;
+              var off = Math.sin(koi.wph - i * 0.55) * koi.wob * ks.mw * 0.05 * (i / N) * Math.min(f, 2);
+              b0.x += -wy / wl * off; b0.y += wx / wl * off;
+            }
+          }
+          /* the drawn spine (with the swim wave), and the points the fluid trail comes from */
+          buildSpine(ks);
+          var tb = sp(0.97, ks, SPT), Lt = ks.L * 0.27;
+          koi.tail.x = tb.x - Math.cos(tb.d) * Lt * 0.5; koi.tail.y = tb.y - Math.sin(tb.d) * Lt * 0.5;
+          var md = sp(0.5, ks, SPT); koi.mid.x = md.x; koi.mid.y = md.y;
+          /* 2D fallback only (no WebGL): a faint wake of blooms from the tail, sized by koi.trail */
+          if (!FL() && now - (koi.wake || 0) > (reduce ? 400 : 140)) {
+            koi.wake = now; var tl = koi.pts[N - 3], TR = kc.trail || {};
+            var wk = TR.enabled ? Math.max(0, +TR.intensity / 0.018) : 0;
+            if (wk > 0) bloomCluster(tl.x, tl.y, 2, ks.mw * 0.3, ks.mw * 1.1, 0.02 * wk, 0.05 * wk, ks.mw * 0.4, ["236,236,236", "200,200,200"]);
+          }
+        }
+        function ease(k, f) { return 1 - Math.pow(1 - k, f); }
+
+        /* ---- sumi-e koi ----
+           A quick ink painting along the spine: a few loose dry-brush strokes in translucent
+           off-white, a thin outline on one side only, fins and tail as single splayed flicks,
+           vermilion washes bleeding into the body, and one ink dot for the eye. Every bristle's
+           jitter is seeded once, so the painting holds still as the fish swims. */
+        var INK = "246,242,232", OUTLINE = INK; /* set from CFG.koi each frame */
+        var rnd = (function (s) { return function () { s = (s + 0x6d2b79f5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })(20261227);
+        /* body strokes: [u start, u end, centre v, half-width (fraction of body half-width), bristles, alpha] */
+        var DENS = Math.max(0.2, +window.CFG.koi.bristleDensity || 1);
+        var STROKES = [
+          [-0.05, 0.62, 0.08, 0.95, 16, 0.64],
+          [0.22, 0.97, -0.1, 0.8, 13, 0.6],
+          [0.1, 0.5, 0.45, 0.45, 7, 0.55]
+        ].map(function (s) {
+          var br = [];
+          s = s.slice(); s[4] = Math.max(3, Math.round(s[4] * DENS));
+          for (var b = 0; b < s[4]; b++) {
+            var v = -1 + 2 * b / (s[4] - 1), edge = Math.abs(v), gaps = [], ng = Math.floor(rnd() * 2.2 + edge * 2);
+            for (var g = 0; g < ng; g++) { var gs = s[0] + (s[1] - s[0]) * (0.2 + rnd() * 0.75); gaps.push([gs, gs + 0.015 + rnd() * 0.05 * (0.5 + edge)]); }
+            br.push({
+              v: s[2] + v * s[3] + (rnd() - 0.5) * 0.06,
+              u0: s[0] + rnd() * 0.04 + edge * edge * 0.06,
+              u1: s[1] - rnd() * 0.1 - edge * 0.12,
+              w: (0.55 + rnd() * 0.5) * (1 - edge * 0.45),
+              a: Math.min(0.72, s[5] * (0.8 + rnd() * 0.3) * (1 - edge * 0.3)),
+              gaps: gaps
+            });
+          }
+          return { s: s, br: br };
+        }).slice(0, Math.max(1, Math.min(3, Math.round(window.CFG.koi.strokes || 3))));
+        /* fin and tail flicks: each bristle's place across the flick, length, alpha, width and splay jitter */
+        function flickSet(n) { var o = []; for (var i = 0; i < n; i++) o.push({ f: -1 + 2 * i / (n - 1), l: 0.78 + rnd() * 0.3, a: 0.7 + rnd() * 0.45, w: 0.6 + rnd() * 0.6, k: (rnd() - 0.5) * 0.5 }); return o; }
+        var FLICK = { tail: [flickSet(9), flickSet(9)], pec: [flickSet(7), flickSet(7)], pel: [flickSet(5), flickSet(5)] };
+        /* vermilion washes, each a few soft dabs in spine coordinates: [u, v, size, alpha] */
+        var WASH = [[0.08, 0.1, 0.06, 0.45, 5], [0.32, 0.35, 0.08, 0.4, 6], [0.5, -0.35, 0.07, 0.4, 5], [0.7, 0.2, 0.05, 0.35, 4]].map(function (w) {
+          var d = [];
+          for (var i = 0; i < w[4]; i++) d.push([w[0] + (rnd() - 0.5) * 2 * w[2], Math.max(-0.7, Math.min(0.7, w[1] + (rnd() - 0.5) * 2 * w[3])), 0.75 + rnd() * 0.5, 0.7 + rnd() * 0.6]);
+          return d;
+        });
+        var Q = [], QD = new Float64Array(N), SP0 = {}, SPA = {}, SPT = {}, SP1 = {}, SP2 = {}, SP3 = {}, AT0 = [0, 0, 0], AT1 = [0, 0, 0], AT2 = [0, 0, 0];
+        for (var qi = 0; qi < N; qi++) Q.push({ x: 0, y: 0 });
+        function hwAt(u) {
+          if (u <= 0) return 0.45;
+          if (u < 0.3) return 0.45 + 0.55 * Math.sin((u / 0.3) * Math.PI / 2);
+          if (u < 0.85) { var s = (u - 0.3) / 0.55; s = s * s * (3 - 2 * s); return 1 - 0.85 * s; }
+          return 0.15 - 0.04 * Math.min(1, (u - 0.85) / 0.15);
+        }
+        function buildSpine(ks) {
+          var P = koi.pts, i;
+          for (i = 0; i < N; i++) {
+            var a = P[Math.max(0, i - 1)], b = P[Math.min(N - 1, i + 1)], d = Math.atan2(a.y - b.y, a.x - b.x);
+            var u = i / (N - 1), amp = ks.mw * (0.05 + 0.55 * Math.pow(u, 1.8)) * (1 + koi.flick * 0.9);
+            var off = reduce ? 0 : amp * Math.sin(koi.phase - u * 4.6);
+            Q[i].x = P[i].x - Math.sin(d) * off; Q[i].y = P[i].y + Math.cos(d) * off;
+          }
+          for (i = 0; i < N; i++) {
+            var a2 = Q[Math.max(0, i - 1)], b2 = Q[Math.min(N - 1, i + 1)];
+            QD[i] = Math.atan2(a2.y - b2.y, a2.x - b2.x);
+          }
+        }
+        /* a point on the spine: Catmull-Rom through the spine points (smooth, no kinks between segments),
+           written into a reused object so a frame allocates nothing */
+        function sp(u, ks, o) {
+          o = o || SP0;
+          var fi = Math.max(0, Math.min(N - 1, u * (N - 1))), i = Math.min(N - 2, Math.floor(fi)), t = fi - i;
+          var cx = Math.cos(QD[i]) * (1 - t) + Math.cos(QD[i + 1]) * t, sy = Math.sin(QD[i]) * (1 - t) + Math.sin(QD[i + 1]) * t;
+          var p0 = Q[i > 0 ? i - 1 : i], p1 = Q[i], p2 = Q[i + 1], p3 = Q[i + 2 < N ? i + 2 : i + 1], t2 = t * t, t3 = t2 * t;
+          var d = Math.atan2(sy, cx);
+          var x = 0.5 * (2 * p1.x + (p2.x - p0.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (3 * p1.x - p0.x - 3 * p2.x + p3.x) * t3);
+          var y = 0.5 * (2 * p1.y + (p2.y - p0.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (3 * p1.y - p0.y - 3 * p2.y + p3.y) * t3);
+          if (u < 0) { var ex = -u * ks.seg * (N - 1); x += Math.cos(d) * ex; y += Math.sin(d) * ex; }
+          o.x = x; o.y = y; o.d = d; o.nx = -Math.sin(d); o.ny = Math.cos(d); o.hw = hwAt(Math.min(1, u)) * ks.mw;
+          return o;
+        }
+        function at(u, v, ks, out) { var s = sp(u, ks, SPA); out = out || AT0; out[0] = s.x + s.nx * v * s.hw; out[1] = s.y + s.ny * v * s.hw; out[2] = s.d; return out; }
+        /* stroke colours, cached per alpha step so the bristle loop builds no strings */
+        var styleCache = {}, styleKey = "";
+        function rgba(base, a) {
+          if (styleKey !== base) { styleCache = {}; styleKey = base; }
+          var k = Math.round(a * 1000);
+          return styleCache[k] || (styleCache[k] = "rgba(" + base + "," + (k / 1000).toFixed(3) + ")");
+        }
+        function inGap(u, gaps) { for (var g = 0; g < gaps.length; g++) if (u > gaps[g][0] && u < gaps[g][1]) return true; return false; }
+        /* one bristle along the spine, in short chunks so it dries out (thins and fades) toward its end */
+        function bristle(c, b, ks, bw) {
+          var STEPS = 22, CH = 4, du = (b.u1 - b.u0) / STEPS;
+          for (var s0 = 0; s0 < STEPS; s0 += CH) {
+            var t = s0 / STEPS, dry = t < 0.55 ? 1 : 1 - ((t - 0.55) / 0.45) * 0.75, pen = false, any = false;
+            c.beginPath();
+            for (var s = s0; s <= Math.min(STEPS, s0 + CH); s++) {
+              var u = b.u0 + du * s;
+              if (inGap(u, b.gaps)) { pen = false; continue; }
+              var p = at(u, b.v, ks);
+              if (pen) { c.lineTo(p[0], p[1]); any = true; } else { c.moveTo(p[0], p[1]); pen = true; }
+            }
+            if (!any) continue;
+            c.lineWidth = Math.max(0.5, bw * b.w * (0.45 + 0.55 * dry));
+            c.strokeStyle = rgba(INK, b.a * dry);
+            c.stroke();
+          }
+        }
+        /* a single brush flick from a base point: bristles leave together and splay apart at the tip */
+        function flick(c, set, bx, by, ang, len, wid, bend, splay, alpha) {
+          var ux = Math.cos(ang), uy = Math.sin(ang), px = -uy, py = ux, bw = (wid * 2 / set.length) * 0.95;
+          for (var i = 0; i < set.length; i++) {
+            var b = set[i], L = len * b.l, o0 = b.f * wid * 0.3, o1 = b.f * wid * (0.7 + splay) + b.k * wid;
+            var x0 = bx + px * o0, y0 = by + py * o0;
+            var x1 = bx + ux * L * 0.5 + px * ((o0 + o1) * 0.4 + bend * L), y1 = by + uy * L * 0.5 + py * ((o0 + o1) * 0.4 + bend * L);
+            var x2 = bx + ux * L + px * (o1 + bend * L * 1.3), y2 = by + uy * L + py * (o1 + bend * L * 1.3);
+            var px0 = x0, py0 = y0;
+            for (var k = 1; k <= 3; k++) {
+              var t = k / 3, m = 1 - t, qx = m * m * x0 + 2 * m * t * x1 + t * t * x2, qy = m * m * y0 + 2 * m * t * y1 + t * t * y2;
+              var tm = (k - 0.5) / 3, mm = 1 - tm, cx = mm * mm * x0 + 2 * mm * tm * x1 + tm * tm * x2, cy = mm * mm * y0 + 2 * mm * tm * y1 + tm * tm * y2;
+              c.beginPath(); c.moveTo(px0, py0); c.quadraticCurveTo(cx * 2 - (px0 + qx) / 2, cy * 2 - (py0 + qy) / 2, qx, qy);
+              c.lineWidth = Math.max(0.4, bw * b.w * (1 - tm * 0.7));
+              c.strokeStyle = rgba(INK, Math.min(0.6, alpha * b.a * (1 - tm * 0.55)));
+              c.stroke();
+              px0 = qx; py0 = qy;
+            }
+          }
+        }
+        function drawKoi(c) {
+          var ks = koiSize(), mw = ks.mw, ph = koi.phase, k, i, kc = KC(), cu = window.__cu;
+          INK = cu.rgbStr(kc.inkColor); OUTLINE = cu.rgbStr(kc.outlineColor);
+          var opv = Math.max(0, Math.min(1, +kc.opacity)), op = String(opv);
+          if (kview.style.opacity !== op) kview.style.opacity = op;
+
+          /* clear only where the fish was last frame and is now (spine box + fins and tail reach) */
+          var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, pad = mw * 3.4 + 8;
+          for (i = 0; i < N; i++) { var qp = Q[i]; if (qp.x < x0) x0 = qp.x; if (qp.x > x1) x1 = qp.x; if (qp.y < y0) y0 = qp.y; if (qp.y > y1) y1 = qp.y; }
+          x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+          c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+          if (!koiBox) c.clearRect(0, 0, kview.width, kview.height);
+          else {
+            var cx0 = Math.min(x0, koiBox[0]), cy0 = Math.min(y0, koiBox[1]), cx1 = Math.max(x1, koiBox[2]), cy1 = Math.max(y1, koiBox[3]);
+            c.clearRect(Math.floor(cx0 * DPR) - 2, Math.floor(cy0 * DPR) - 2, Math.ceil((cx1 - cx0) * DPR) + 4, Math.ceil((cy1 - cy0) * DPR) + 4);
+          }
+          koiBox = koiBox || [0, 0, 0, 0]; koiBox[0] = x0; koiBox[1] = y0; koiBox[2] = x1; koiBox[3] = y1;
+          if (opv <= 0) return;
+          c.save();
+          c.setTransform(DPR, 0, 0, DPR, 0, 0);
+          c.lineCap = "round"; c.lineJoin = "round";
+
+          /* tail: two sweeping flicks, fluttering with a phase lag */
+          var tb = sp(0.95, ks, SP3), back = tb.d + Math.PI, Lt = ks.L * 0.27, side, n;
+          for (n = 0; n < 2; n++) {
+            side = n ? -1 : 1;
+            var lag = n * 0.55, fl = Math.sin(ph - 2.2 - lag) * (0.3 + koi.flick * 0.5);
+            var bend = side * (0.1 + Math.sin(ph - 3 - lag) * 0.08);
+            flick(c, FLICK.tail[n], tb.x, tb.y, back + side * 0.36 + fl, Lt, Lt * 0.2, bend, 0.6, 0.42);
+          }
+          /* pectoral and pelvic fins: single flicks that row with the swim */
+          var s1 = sp(0.2, ks, SP1), s2 = sp(0.5, ks, SP2);
+          for (n = 0; n < 2; n++) {
+            side = n ? -1 : 1;
+            var row = reduce ? 0 : Math.sin(ph * 0.55 + (side > 0 ? 0 : Math.PI)) * 0.38;
+            flick(c, FLICK.pec[n], s1.x + s1.nx * side * s1.hw * 0.7, s1.y + s1.ny * side * s1.hw * 0.7, s1.d + side * (Math.PI / 2 + 0.55 + row), mw * 1.4, mw * 0.42, -side * 0.12, 0.5, 0.36);
+            flick(c, FLICK.pel[n], s2.x + s2.nx * side * s2.hw * 0.7, s2.y + s2.ny * side * s2.hw * 0.7, s2.d + side * (Math.PI / 2 + 0.9 + row * 0.4), mw * 0.7, mw * 0.22, -side * 0.1, 0.4, 0.3);
+          }
+
+          /* body: a few loose dry-brush strokes, bristle by bristle */
+          c.lineCap = "butt";
+          for (var si = 0; si < STROKES.length; si++) {
+            var S = STROKES[si], bw = (2 * S.s[3] * mw / S.s[4]) * 1.2;
+            for (i = 0; i < S.br.length; i++) bristle(c, S.br[i], ks, bw);
+          }
+          c.lineCap = "round";
+
+          /* vermilion washes, wet-on-wet, bleeding softly into the body */
+          var red = dab(cu.rgbStr(kc.washColor)), wa = +kc.washAlpha;
+          for (var wi = 0; wi < WASH.length; wi++) {
+            var w = WASH[wi];
+            for (var di = 0; di < w.length; di++) {
+              var d = w[di], p = at(d[0], d[1], ks);
+              stamp(c, red, p[0], p[1], mw * 0.42 * d[2] * Math.max(0.5, hwAt(d[0])), wa * d[3]);
+            }
+          }
+          c.globalAlpha = 1;
+
+          /* a thin, unclosed outline down one side only, from the snout, broken once */
+          var OL = 26, u0 = -0.05, u1 = 0.72;
+          for (k = 0; k < OL; k++) {
+            var ua = u0 + (u1 - u0) * (k / OL), ub = u0 + (u1 - u0) * ((k + 1) / OL);
+            if (ua > 0.38 && ua < 0.44) continue;
+            var va = Math.min(1.05, 0.25 + (ua - u0) * 9), vb = Math.min(1.05, 0.25 + (ub - u0) * 9);
+            var pa = at(ua, va, ks, AT1), pb = at(ub, vb, ks, AT2), tt = k / OL;
+            c.beginPath(); c.moveTo(pa[0], pa[1]); c.lineTo(pb[0], pb[1]);
+            c.lineWidth = Math.max(0.6, 1.1 + Math.sin(tt * 7) * 0.5) * (1 - tt * 0.4);
+            c.strokeStyle = rgba(OUTLINE, 0.68 * (1 - tt * 0.5));
+            c.stroke();
+          }
+
+          /* the eye: a single small ink dot */
+          var e = at(0.035, 0.5, ks);
+          c.beginPath(); c.arc(e[0], e[1], Math.max(1.4, mw * 0.055), 0, Math.PI * 2);
+          c.fillStyle = "rgba(" + cu.rgbStr(kc.eyeColor) + "," + (+kc.eyeOpacity) + ")"; c.fill();
+          c.restore();
+        }
+
+        /* ---- custom cursor: moved only by its own rAF loop, with translate3d ---- */
+        var cur = document.getElementById("x-cursor"), dot = cur.firstElementChild.nextElementSibling, ring = cur.firstElementChild;
+        var fine = window.CFG.cursor.enabled && window.matchMedia("(hover: hover) and (pointer: fine)").matches, rx = mouse.x, ry = mouse.y;
+        if (fine) {
+          window.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") document.body.classList.add("x-has-cursor"); }, { passive: true });
+          document.addEventListener("pointerover", function (e) { cur.classList.toggle("is-hover", !!(e.target.closest && e.target.closest("a, button"))); });
+          document.documentElement.addEventListener("mouseleave", function () { document.body.classList.remove("x-has-cursor"); });
+          var wdx = null, wdy = null, wrx = null, wry = null;
+          window.__loop.add(50, function (now, dt) {
+            var k = 1 - Math.pow(1 - 0.22, dt * 60);
+            rx += (mouse.x - rx) * k; ry += (mouse.y - ry) * k;
+            if (mouse.x !== wdx || mouse.y !== wdy) { wdx = mouse.x; wdy = mouse.y; dot.style.transform = "translate3d(" + wdx + "px," + wdy + "px,0)"; }
+            if (wrx === null || Math.abs(rx - wrx) > 0.05 || Math.abs(ry - wry) > 0.05) { wrx = rx; wry = ry; ring.style.transform = "translate3d(" + rx.toFixed(2) + "px," + ry.toFixed(2) + "px,0)"; }
+          });
+        }
+
+        /* ---- in the page's single loop: the koi moves first (order 10, before the fluid reads it),
+           then the water and the koi are drawn (order 30, after the fluid) ---- */
+        window.__loop.add(10, function (now, dt) {
+          var f = dt * 60;
+          if (wantDPR() !== DPR) resize();
+          mouse.px = mouse.x; mouse.py = mouse.y;
+          updateKoi(f, now);
+          placeBubble(now);
+        });
+        var inkLive = 0, bDirty = false;
+        window.__loop.add(30, function (now, dt) {
+          var f = dt * 60, i;
+          var t = (now - t0) * 0.00008;
+
+          /* fade the ink buffer, then add particles with additive light (skipped while it is empty) */
+          if (parts.length) inkLive = now + 4000;
+          if (now < inkLive) {
+          ictx.globalCompositeOperation = "destination-out";
+          ictx.globalAlpha = 1; ictx.fillStyle = "rgba(0,0,0," + (0.045 * f).toFixed(3) + ")";
+          ictx.fillRect(0, 0, ink.width, ink.height);
+          ictx.globalCompositeOperation = "lighter";
+          for (var i = parts.length - 1; i >= 0; i--) {
+            var p = parts[i], cv = curl(p.x, p.y, t);
+            p.vx += cv[0] * 0.09 * f; p.vy += cv[1] * 0.09 * f - 0.004 * f;
+            p.vx *= Math.pow(0.955, f); p.vy *= Math.pow(0.955, f);
+            p.x += p.vx * f; p.y += p.vy * f; p.life -= f;
+            if (p.life <= 0) { parts.splice(i, 1); continue; }
+            var lr = p.life / p.max, sz = p.size * (1.6 - lr) * SCALE;
+            ictx.globalAlpha = lr * 0.32;
+            ictx.drawImage(sprite(p.hue), p.x * SCALE - sz / 2, p.y * SCALE - sz / 2, sz, sz);
+          }
+          ictx.globalAlpha = 1;
+          }
+
+          /* composite: ink, ripples, koi */
+          ctx.clearRect(0, 0, W, H);
+          ctx.globalCompositeOperation = "lighter";
+          ctx.imageSmoothingEnabled = true;
+          if (now < inkLive) { ctx.globalAlpha = 0.85; ctx.drawImage(ink, 0, 0, W, H); ctx.globalAlpha = 1; }
+          drawPads(ctx, now);
+          ctx.globalCompositeOperation = "lighter";
+
+          /* ink blooms on their own layer, lightly hatched, then added to the water */
+          if (blooms.length || bDirty) {
+            bctx.setTransform(1, 0, 0, 1, 0, 0);
+            bctx.globalCompositeOperation = "source-over"; bctx.globalAlpha = 1;
+            bctx.clearRect(0, 0, bcv.width, bcv.height);
+            bDirty = blooms.length > 0;
+          }
+          if (blooms.length) {
+            bctx.globalCompositeOperation = "lighter";
+            for (i = blooms.length - 1; i >= 0; i--) {
+              var bl = blooms[i], age = (now - bl.born) / bl.dur;
+              if (age >= 1) { blooms.splice(i, 1); continue; }
+              var cb = curl(bl.x, bl.y, t);
+              bl.vx = (bl.vx + cb[0] * 0.05 * f) * Math.pow(0.97, f); bl.vy = (bl.vy + cb[1] * 0.05 * f - 0.002 * f) * Math.pow(0.97, f);
+              bl.x += bl.vx * f; bl.y += bl.vy * f;
+              var ease = 1 - Math.pow(1 - age, 3), br = bl.r0 * (1 + ease * 1.3);
+              stamp(bctx, dab(bl.rgb), bl.x, bl.y, br, bl.a0 * Math.min(1, age * 10) * Math.pow(1 - age, 1.5));
+            }
+            bctx.globalCompositeOperation = "source-atop"; bctx.globalAlpha = 0.14; bctx.fillStyle = hatch;
+            bctx.fillRect(0, 0, bcv.width, bcv.height);
+            bctx.globalAlpha = 1; bctx.globalCompositeOperation = "source-over";
+            ctx.drawImage(bcv, 0, 0, W, H);
+          }
+          for (i = ripples.length - 1; i >= 0; i--) {
+            var r = ripples[i];
+            r.r += (2.2 + r.r * 0.012) * f; r.life -= 0.012 * f;
+            if (r.life <= 0) { ripples.splice(i, 1); continue; }
+            var al = Math.min(1, r.life) * 0.5;
+            ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+            ctx.strokeStyle = "hsla(" + r.h + ",100%,75%," + al + ")"; ctx.lineWidth = 1.5; ctx.stroke();
+            ctx.beginPath(); ctx.arc(r.x, r.y, r.r * 0.72, 0, Math.PI * 2);
+            ctx.strokeStyle = "hsla(" + r.h + ",100%,70%," + al * 0.4 + ")"; ctx.lineWidth = 1; ctx.stroke();
+          }
+          for (i = curRip.length - 1; i >= 0; i--) {
+            var cr = curRip[i];
+            cr.r += (1.1 + cr.r * 0.01) * f; cr.life -= 0.016 * f;
+            if (cr.life <= 0) { curRip.splice(i, 1); continue; }
+            if (FL()) continue; /* rings still move the koi, but the fluid draws the water */
+            var ca = cr.life * cr.life * 0.22;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath(); ctx.arc(cr.x, cr.y, cr.r, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(210,250,255," + ca.toFixed(3) + ")"; ctx.stroke();
+            if (cr.r > 10) { ctx.beginPath(); ctx.arc(cr.x, cr.y, cr.r * 0.62, 0, Math.PI * 2); ctx.strokeStyle = "rgba(120,230,245," + (ca * 0.55).toFixed(3) + ")"; ctx.stroke(); }
+          }
+          ctx.globalCompositeOperation = "source-over";
+          /* koi: its own canvas, drawn straight onto it (source-over), no blur or bloom */
+          drawKoi(vctx);
+        });
+      })();
+    </script>
+    <script>
+      /* Ink text: headings split into letters, hero/about paragraphs into words; each piece is a damped
+         spring pushed away by the cursor. Headings also get a ragged-edge SVG displacement that ripples nearby. */
+      (function () {
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!window.CFG.textFx.enabled) return;
+        function TX() { return window.CFG.textFx; }
+        var REST = +TX().distortRest;
+        var st = document.createElement("style");
+        st.textContent = ".x-ink-w{display:inline-block;white-space:nowrap}.x-ink-l{display:inline-block}" +
+          ".x-hero h1 .x-ink-wrap,.x-hero h1 .x-ink-w,.x-hero h1 .x-ink-l{text-shadow:inherit;color:inherit}";
+        document.head.appendChild(st);
+
+        var NS = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("aria-hidden", "true"); svg.setAttribute("width", "0"); svg.setAttribute("height", "0");
+        svg.style.position = "absolute";
+        var defs = document.createElementNS(NS, "defs"); svg.appendChild(defs); document.body.appendChild(svg);
+
+        var groups = [], items = [];
+        function split(root, letters, group) {
+          var text = root.textContent;
+          var wrap = document.createElement("span"); wrap.className = "x-ink-wrap";
+          /* Persian/Arabic letters join, so those headings move word by word instead of letter by letter */
+          var joined = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(text);
+          if (letters) { root.setAttribute("aria-label", text.replace(/\s+/g, " ").trim()); wrap.setAttribute("aria-hidden", "true"); }
+          while (root.firstChild) wrap.appendChild(root.firstChild);
+          (function walk(node) {
+            Array.prototype.slice.call(node.childNodes).forEach(function (ch) {
+              if (ch.nodeType === 1) { walk(ch); return; }
+              if (ch.nodeType !== 3) return;
+              var frag = document.createDocumentFragment();
+              ch.nodeValue.split(/(\s+)/).forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+                var w = document.createElement("span"); w.className = "x-ink-w";
+                if (letters && !joined) {
+                  Array.from(part).forEach(function (c) {
+                    var l = document.createElement("span"); l.className = "x-ink-l"; l.textContent = c;
+                    w.appendChild(l); add(l, 1, group);
+                  });
+                } else { w.textContent = part; add(w, 0, group); }
+                frag.appendChild(w);
+              });
+              node.replaceChild(frag, ch);
+            });
+          })(wrap);
+          root.appendChild(wrap);
+        }
+        function add(el, big, group) {
+          var it = { el: el, big: big, x: 0, y: 0, vx: 0, vy: 0, r: 0, rv: 0, px: 0, py: 0, pr: 0, cx: 0, cy: 0, on: false, wx: 0, wy: 0, wr: 0, ws: 0, wb: 0, wc: false };
+          items.push(it); group.items.push(it);
+        }
+
+        var n = 0;
+        document.querySelectorAll(".x-hero h1, main h2").forEach(function (h) {
+          var g = { el: h, items: [], filt: null, scale: REST, target: REST, wScale: REST, vis: true, fid: id0 };
+          var id0 = "x-ink-f" + n, f = document.createElementNS(NS, "filter"), id = "x-ink-f" + n++;
+          f.setAttribute("id", id); f.setAttribute("x", "-5%"); f.setAttribute("y", "-20%");
+          f.setAttribute("width", "110%"); f.setAttribute("height", "140%");
+          var tu = document.createElementNS(NS, "feTurbulence");
+          tu.setAttribute("type", "fractalNoise"); tu.setAttribute("baseFrequency", "0.04"); tu.setAttribute("numOctaves", "2");
+          tu.setAttribute("seed", "3"); tu.setAttribute("result", "n");
+          var dm = document.createElementNS(NS, "feDisplacementMap");
+          dm.setAttribute("in", "SourceGraphic"); dm.setAttribute("in2", "n"); dm.setAttribute("scale", String(REST));
+          dm.setAttribute("xChannelSelector", "R"); dm.setAttribute("yChannelSelector", "G");
+          f.appendChild(tu); f.appendChild(dm); defs.appendChild(f);
+          g.tu = tu; g.dm = dm; g.seed = 3;
+          h.style.filter = "url(#" + id + ")";
+          split(h, true, g); groups.push(g);
+        });
+        document.querySelectorAll(".x-hero p.x-lede, #about .prose p").forEach(function (p) {
+          var g = { el: p, items: [], tu: null, vis: true };
+          split(p, false, g); groups.push(g);
+        });
+
+        /* layout cache in page coordinates, with our own transform taken out */
+        function measure() {
+          var sx = scrollX, sy = scrollY;
+          groups.forEach(function (g) {
+            var r = g.el.getBoundingClientRect();
+            g.l = r.left + sx; g.t = r.top + sy; g.r = r.right + sx; g.b = r.bottom + sy;
+          });
+          items.forEach(function (it) {
+            var r = it.el.getBoundingClientRect();
+            it.cx = r.left + r.width / 2 + sx - it.wx; it.cy = r.top + r.height / 2 + sy - it.wy;
+          });
+        }
+        measure();
+        window.addEventListener("resize", measure);
+        window.addEventListener("load", measure);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+        setInterval(function () { if (!document.hidden) measure(); }, 3000);
+        /* only groups in (or near) the viewport are animated; offscreen headings drop their SVG filter */
+        if ("IntersectionObserver" in window) {
+          var gio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              var g = en.target.__inkGroup; if (!g) return;
+              g.vis = en.isIntersecting;
+              if (g.fid) g.el.style.filter = g.vis ? "url(#" + g.fid + ")" : "";
+            });
+          }, { rootMargin: "80px 0px" });
+          groups.forEach(function (g) { g.el.__inkGroup = g; gio.observe(g.el); });
+        }
+        /* scroll and viewport size cached from events, so the loop reads no layout */
+        var sX = scrollX, sY = scrollY, VW = window.innerWidth, VH = window.innerHeight;
+        window.addEventListener("scroll", function () { sX = scrollX; sY = scrollY; }, { passive: true });
+        window.addEventListener("resize", function () { VW = window.innerWidth; VH = window.innerHeight; sX = scrollX; sY = scrollY; });
+
+        var m = { x: -1e4, y: -1e4, px: null, py: null, speed: 0, moved: false };
+        window.addEventListener("pointermove", function (e) {
+          var x = e.clientX + sX, y = e.clientY + sY;
+          if (m.px !== null) m.speed = Math.min(60, m.speed * 0.5 + Math.hypot(x - m.px, y - m.py) * 0.5);
+          m.px = m.x = x; m.py = m.y = y; m.moved = true;
+        }, { passive: true });
+        document.addEventListener("pointerleave", function () { m.x = m.y = -1e4; m.px = null; });
+        window.addEventListener("scroll", function () { m.px = null; }, { passive: true });
+
+        /* springs step at a fixed 60 Hz and are drawn interpolated between steps, so the letters move the
+           same at 60, 120 or 144 Hz; forces are gathered only on frames that step */
+        var acc = 0, DS = [], GDS = [], KI = [0, 3, 7, 11, 16];
+        for (var dsi = 0; dsi < 6; dsi++) DS.push({ x: 0, y: 0, r: 0, s: 0 });
+        function ease(k, f) { return 1 - Math.pow(1 - k, f); }
+        window.__loop.add(40, function (now, dt) {
+          var f = dt * 60;
+          acc += f; var ns = Math.floor(acc); acc -= ns; if (ns > 3) ns = 3;
+          var al = acc;
+          var X = TX(), R = +X.pushRadius, PS = +X.pushStrength, rest = +X.distortRest, KS = +X.stiffness, KD = +X.damping, MR = +X.maxRotation;
+          var blurOK = window.__loop.quality().textBlur && +X.blurMax > 0;
+          var near = m.moved && m.x > -1e3;
+          /* disturbers: the cursor plus a few points along the koi */
+          var nd = 0;
+          if (near) { var D0 = DS[nd++]; D0.x = m.x; D0.y = m.y; D0.r = R; D0.s = (0.9 + m.speed * 0.12) * PS; }
+          var K = window.__koi;
+          if (K && K.pts && K.pts.length) {
+            var kr = Math.min(R, (K.mw || 40) + 30), ks2 = (0.9 + Math.min(10, Math.hypot(K.vx || 0, K.vy || 0)) * 0.15) * PS;
+            for (var ki = 0; ki < KI.length; ki++) {
+              var ix = KI[ki], kp = K.pts[Math.min(ix, K.pts.length - 1)], Dk = DS[nd++];
+              Dk.x = kp.x + sX; Dk.y = kp.y + sY; Dk.r = kr * (1 - ix * 0.025); Dk.s = ks2;
+            }
+          }
+          var FV = window.__fluidVel;
+          for (var gi = 0; gi < groups.length; gi++) {
+            var g = groups[gi];
+            if (!g.vis) continue;
+            /* only groups on screen get updated */
+            var gt = g.t - sY, gb = g.b - sY;
+            if (gb < -60 || gt > VH + 60) continue;
+            var ng = 0;
+            for (var di = 0; di < nd; di++) {
+              var D = DS[di];
+              if (D.x > g.l - D.r && D.x < g.r + D.r && D.y > g.t - D.r && D.y < g.b + D.r) GDS[ng++] = D;
+            }
+            var gNear = ng > 0;
+            if (g.tu) {
+              /* the ragged edge rises with the fastest flow under the heading, so it wobbles like liquid when stirred */
+              var vmax = FV ? FV.maxIn(g.l - sX - 30, gt - 30, g.r - sX + 30, gb + 30) : 0;
+              g.target = Math.max(gNear ? +X.distortNear : rest, rest + Math.min(Math.max(0, X.distortMax - rest), vmax * 0.006));
+              if (g.target < rest + 0.2) g.target = rest;
+              g.scale += (g.target - g.scale) * ease(g.target > g.scale ? 0.1 : 0.08, f);
+              if (Math.abs(g.scale - g.target) < 0.05) g.scale = g.target;
+              if (g.scale > rest + 0.05) {
+                /* attributes are touched only when the value really changes */
+                if (Math.abs(g.scale - g.wScale) > 0.05) { g.wScale = g.scale; g.dm.setAttribute("scale", g.scale.toFixed(2)); }
+                if (now - (g.tf || 0) > 33) { g.tf = now; g.tu.setAttribute("baseFrequency", (0.04 + 0.012 * Math.sin(now * 0.004 + gi)).toFixed(4) + " " + (0.04 + 0.012 * Math.cos(now * 0.003 + gi)).toFixed(4)); g.bfOn = true; }
+                if (now - (g.ts || 0) > 90) { g.ts = now; g.seed = (g.seed % 60) + 1; g.tu.setAttribute("seed", g.seed); }
+              } else if (g.wScale !== rest || g.bfOn) {
+                g.wScale = rest; g.bfOn = false;
+                g.dm.setAttribute("scale", String(rest)); g.tu.setAttribute("baseFrequency", "0.04");
+              }
+            }
+            var gi2 = g.items;
+            for (var i = 0; i < gi2.length; i++) {
+              var it = gi2[i], k = it.big ? 1 : 0.45;
+              /* only letters in the viewport */
+              var isx = it.cx + it.x - sX, isy = it.cy + it.y - sY;
+              if (isy < -40 || isy > VH + 40 || isx < -40 || isx > VW + 40) continue;
+              if (ns > 0) {
+                var ax = 0, ay = 0, torque = 0;
+                /* the fluid carries the letter along the flow (px/s -> px/frame), and its curl spins it */
+                var fl = FV ? FV.sample(isx, isy) : null;
+                if (fl) {
+                  var fsp = Math.hypot(fl.vx, fl.vy);
+                  if (fsp > 6 || Math.abs(fl.curl) > 0.3) {
+                    var fk = (it.big ? 0.085 : 0.05) * X.fluidPush;
+                    ax += fl.vx / 60 * fk; ay += fl.vy / 60 * fk;
+                    torque = (fl.curl * (it.big ? 0.05 : 0.025) + fl.vx / 60 * (it.big ? 0.05 : 0.02)) * X.fluidPush;
+                  }
+                }
+                for (var dj = 0; dj < ng; dj++) {
+                  var Q = GDS[dj], dx = it.cx + it.x - Q.x, dy = it.cy + it.y - Q.y, d = Math.hypot(dx, dy);
+                  if (d < Q.r) {
+                    var p = 1 - d / Q.r, push = p * p * Q.s * k;
+                    d = d || 1; ax += dx / d * push; ay += dy / d * push;
+                  }
+                }
+                if (!it.on && ax === 0 && ay === 0 && torque === 0) continue;
+                /* a near-critically damped spring: a small drift, then a quick smooth settle */
+                var cap = Math.max(0.01, it.big ? +X.maxShiftHeading : +X.maxShiftText);
+                for (var s = 0; s < ns; s++) {
+                  it.px = it.x; it.py = it.y; it.pr = it.r;
+                  it.vx += ax - KS * it.x - KD * it.vx;
+                  it.vy += ay - KS * it.y - KD * it.vy;
+                  it.rv += torque - KS * it.r - KD * it.rv;
+                  it.x = Math.max(-cap, Math.min(cap, it.x + it.vx));
+                  it.y = Math.max(-cap, Math.min(cap, it.y + it.vy));
+                  it.r = Math.max(-MR, Math.min(MR, it.r + it.rv));
+                }
+                if (Math.abs(it.x) + Math.abs(it.y) < 0.06 && Math.abs(it.vx) + Math.abs(it.vy) < 0.06 && Math.abs(it.r) + Math.abs(it.rv) < 0.06 && ax === 0 && ay === 0 && torque === 0) {
+                  it.x = it.y = it.vx = it.vy = it.r = it.rv = it.px = it.py = it.pr = 0; it.on = false;
+                  it.wx = it.wy = it.wr = it.ws = it.wb = 0;
+                  it.el.style.transform = ""; if (it.wb || it.el.style.filter) it.el.style.filter = "";
+                  if (it.wc) { it.el.style.willChange = ""; it.wc = false; }
+                  continue;
+                }
+                it.on = true;
+              } else if (!it.on) continue;
+              if (!it.wc) { it.el.style.willChange = "transform"; it.wc = true; }
+              /* drawn between the last two spring steps */
+              var rx = it.px + (it.x - it.px) * al, ry = it.py + (it.y - it.py) * al, rr = it.pr + (it.r - it.pr) * al;
+              var rot = Math.max(-MR, Math.min(MR, rx * (it.big ? 0.25 : 0.15) + rr));
+              var skew = Math.max(-3, Math.min(3, -it.vy * (it.big ? 0.4 : 0.2) + it.rv * 0.4));
+              if (Math.abs(rx - it.wx) > 0.05 || Math.abs(ry - it.wy) > 0.05 || Math.abs(rot - it.wr) > 0.05 || Math.abs(skew - it.ws) > 0.05) {
+                it.wx = rx; it.wy = ry; it.wr = rot; it.ws = skew;
+                it.el.style.transform = "translate3d(" + rx.toFixed(2) + "px," + ry.toFixed(2) + "px,0) rotate(" + rot.toFixed(2) + "deg) skewX(" + skew.toFixed(2) + "deg)";
+              }
+              /* blur only when moving very fast, and only on the high preset */
+              if (blurOK || it.wb) {
+                var vsp = Math.hypot(it.vx, it.vy), bl = blurOK && vsp > 2.5 ? Math.min(+X.blurMax, (vsp - 2.5) * 0.3) : 0;
+                if (bl <= 0.1) bl = 0;
+                if (Math.abs(bl - it.wb) > 0.05 || (bl === 0 && it.wb)) { it.wb = bl; it.el.style.filter = bl ? "blur(" + bl.toFixed(2) + "px)" : ""; }
+              }
+            }
+          }
+          m.speed *= Math.pow(0.88, f);
+        });
+      })();
+    </script>
+    <script>
+      /* ================================================================
+         Live preview bridge for admin.html. Inside the admin's iframe the
+         page listens for {type:"SITE_CONFIG", config}. Values that are read
+         every frame (colours, speeds, forces...) apply at once; changes to
+         texts, projects, fonts or start-up settings reload the frame with
+         the new config carried in window.name.
+         ================================================================ */
+      (function () {
+        if (!window.__isPreview) return;
+        function sig(c) {
+          return JSON.stringify([c.meta, c.texts, c.projects, c.theme.headingFont, c.theme.bodyFont, c.theme.monoFont,
+            c.koi.strokes, c.koi.bristleDensity, c.fluid.enabled, c.fluid.simRes, c.fluid.dyeRes, c.fluid.dyeResMobile,
+            c.textFx.enabled, c.textFx.distortRest, c.cursor.enabled]);
+        }
+        var current = sig(window.CFG);
+        if (window.__previewScroll) window.addEventListener("load", function () { window.scrollTo(0, window.__previewScroll); });
+        window.addEventListener("message", function (e) {
+          var d = e.data;
+          if (!d || d.type !== "SITE_CONFIG" || !d.config) return;
+          var next = window.__cfgMerge(window.SITE_DEFAULTS, d.config);
+          if (sig(next) !== current || d.reload) {
+            try { window.name = "SITE_CONFIG:" + JSON.stringify({ c: d.config, y: window.scrollY }); } catch (err) {}
+            location.reload();
+            return;
+          }
+          for (var k in next) window.CFG[k] = next[k];
+          window.__applyTheme();
+        });
+        try { window.parent.postMessage({ type: "SITE_READY" }, "*"); } catch (e) {}
+      })();
+    </script>
+  </body>
 </html>
