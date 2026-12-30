@@ -503,6 +503,19 @@ window.SITE_CONFIG = {
       ],
       "image": "images/games/beatbloom.jpg",
       "url": "https://www.maboox.com/BeatBloom/"
+    },
+    {
+      "title": "ZagZig",
+      "kind": "Arcade · Live races",
+      "color": "#5cc8d6",
+      "description": "One tap, one turn. Keep the ball on a zigzag path that keeps falling away, grab gems, nail perfect turns for combos, and race friends live on the same path.",
+      "tags": [
+        "Daily challenge",
+        "Live races",
+        "Bilingual"
+      ],
+      "image": "images/games/zagzig.jpg",
+      "url": "https://www.maboox.com/zagzig/"
     }
   ]
 };
