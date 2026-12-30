@@ -395,26 +395,26 @@ window.SITE_CONFIG = {
       "tags": [
         "2–8 players",
         "No sign-up",
-        "فارسی + English"
+        "Bilingual"
       ],
       "image": "images/games/paintwo.jpg",
       "url": "https://www.maboox.com/paintwo/"
     },
     {
-      "title": "Rangbaz · رنگ‌باز",
+      "title": "Rangbaz",
       "kind": "Daily · Multiplayer",
       "color": "#e8615a",
       "description": "Pour it, swirl it, nail the colour. A daily paint-mixing game where paint behaves like real pigment, plus a live arena where everyone online mixes the same colour at once.",
       "tags": [
         "Daily challenge",
         "Live arena",
-        "فارسی + English"
+        "Bilingual"
       ],
       "image": "images/games/rangbaz.jpg",
       "url": "https://www.maboox.com/rangbaz-paint-swirl/"
     },
     {
-      "title": "Tower Rise · برج‌آوران",
+      "title": "Tower Rise",
       "kind": "Castle defense · P2P",
       "color": "#5bbf4a",
       "description": "Grow a wooden tower into a stone castle, hire 16 heroes and hold off 12 kinds of monsters and their bosses. Duel a friend online, or team up against one giant boss.",
@@ -427,33 +427,33 @@ window.SITE_CONFIG = {
       "url": "https://www.maboox.com/tower-rise/"
     },
     {
-      "title": "BeatNova · بیت‌نوا",
+      "title": "BeatNova",
       "kind": "Rhythm · Multiplayer",
       "color": "#e8b520",
       "description": "Tap the tiles on the beat, with built-in tracks, YouTube songs or your own music. Play solo, with two players on one device, or online with up to 8.",
       "tags": [
         "Your own music",
         "Up to 8 players",
-        "فارسی + English"
+        "Bilingual"
       ],
       "image": "images/games/beatnova.jpg",
       "url": "https://www.maboox.com/beatnova/"
     },
     {
-      "title": "SkyFlee · موشک‌گریز",
+      "title": "SkyFlee",
       "kind": "Arcade · P2P battle",
       "color": "#3fd0c0",
       "description": "Your plane never stops, you only steer. Dodge homing missiles and trick them into blowing each other up. 12 planes, 6 power-ups, daily challenge and online battles.",
       "tags": [
         "Daily challenge",
         "Online battle",
-        "فارسی + English"
+        "Bilingual"
       ],
       "image": "images/games/skyflee.jpg",
       "url": "https://www.maboox.com/skyflee/"
     },
     {
-      "title": "Mr Trigger · آقای ماشه",
+      "title": "Mr Trigger",
       "kind": "Shooter · P2P duel",
       "color": "#f2c94c",
       "description": "One tap, one shot. Climb the stairs, land headshots for combos, and take down 8 bosses on the blacklist. 12 guns, 17 characters, online duels for 2 to 4.",
@@ -466,27 +466,27 @@ window.SITE_CONFIG = {
       "url": "https://www.maboox.com/mrtrigger/"
     },
     {
-      "title": "Orbit Frontier · مرز مدار",
+      "title": "Orbit Frontier",
       "kind": "Rocket · Live races",
       "color": "#ff6b4a",
       "description": "Launch, burn, drop each stage at the perfect moment and dodge everything between you and orbit. Race friends live, with no server in between.",
       "tags": [
         "Perfect-timing combos",
         "Live races",
-        "فارسی + English"
+        "Bilingual"
       ],
       "image": "images/games/orbit-frontier.jpg",
       "url": "https://www.maboox.com/orbit-frontier/"
     },
     {
-      "title": "Boresh · برش",
+      "title": "Boresh",
       "kind": "3D puzzle · Daily",
       "color": "#e85a5a",
       "description": "One perfect cut, every day. Spin a 3D object, draw one straight line and slice off exactly the share asked for. Real volume maths, and a live arena where everyone cuts the same thing.",
       "tags": [
         "Daily challenge",
         "Live arena",
-        "فارسی + English"
+        "Bilingual"
       ],
       "image": "images/games/boresh.jpg",
       "url": "https://www.maboox.com/boresh-perfect-cut/"
@@ -499,7 +499,7 @@ window.SITE_CONFIG = {
       "tags": [
         "Beats + voice",
         "WAV export",
-        "English + فارسی"
+        "Bilingual"
       ],
       "image": "images/games/beatbloom.jpg",
       "url": "https://www.maboox.com/BeatBloom/"
