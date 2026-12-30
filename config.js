@@ -516,6 +516,19 @@ window.SITE_CONFIG = {
       ],
       "image": "images/games/zagzig.jpg",
       "url": "https://www.maboox.com/zagzig/"
+    },
+    {
+      "title": "Bounce Lord",
+      "kind": "Arcade · Live races",
+      "color": "#3a9bea",
+      "description": "A polar bear with a bat, a penguin, and one question: how far can it fly? Time the perfect swing, flap mid-air, bounce off springs and seals, and race friends live.",
+      "tags": [
+        "Daily map",
+        "Live races",
+        "Bilingual"
+      ],
+      "image": "images/games/bounce-lord.jpg",
+      "url": "https://www.maboox.com/bounce-lord/"
     }
   ]
 };
