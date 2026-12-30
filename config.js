@@ -55,7 +55,7 @@ window.SITE_CONFIG = {
       "eyebrow": "03 · About",
       "heading": "A drop of backstory",
       "sub": "",
-      "paragraph": "CG and motion design first: lighting things that don't exist and animating things that can't move. Then AI showed up and I jumped in headfirst. Now I build apps, webs, tools and games, from 'what if' to 'it's live'. JK, mostly I'm just trying to survive.",
+      "paragraph": "CG and motion design first: lighting things that don't exist and animating things that can't move. Then AI showed up and I jumped in headfirst. Now I build apps, webs, tools and games, from 'what if' to 'it's live'. JK, mostly I'm just trying to survive and not kill myself.",
       "timeline": [
         "Then: CG & motion",
         "Plot twist: AI",
