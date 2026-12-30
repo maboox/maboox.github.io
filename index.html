@@ -23,6 +23,10 @@
         "texts": {
           "nav": [
             {
+              "label": "Games",
+              "target": "games"
+            },
+            {
               "label": "Work",
               "target": "work"
             },
@@ -41,6 +45,11 @@
           "sub": "I used to make pixels move. Now I make ideas move: apps, webs, AI things, and the occasional thing nobody asked for but everyone needed.",
           "buttons": [
             {
+              "label": "Looking for games? Hit start",
+              "href": "#games",
+              "style": "play"
+            },
+            {
               "label": "See the work",
               "href": "#work"
             },
@@ -52,15 +61,15 @@
           "hint": "Go on, poke the fish. He's used to it.",
           "scrollLabel": "Scroll to swim",
           "work": {
-            "eyebrow": "01 · Work",
+            "eyebrow": "02 · Work",
             "heading": "Selected drops",
             "sub": "Some of these are real. Some are placeholders pretending really hard."
           },
           "about": {
-            "eyebrow": "02 · About",
+            "eyebrow": "03 · About",
             "heading": "A drop of backstory",
             "sub": "",
-            "paragraph": "Started in CG and motion design, lighting things that don't exist and animating things that can't move. Then AI showed up and I fell in, headfirst, no snorkel. Now I build apps, websites and AI tools, from 'what if' to 'it's live'.",
+            "paragraph": "CG and motion design first: lighting things that don't exist and animating things that can't move. Then AI showed up and I jumped in headfirst. Now I build apps, webs, tools and games, from 'what if' to 'it's live'. JK, mostly I'm just trying to survive.",
             "timeline": [
               "Then: CG & motion",
               "Plot twist: AI",
@@ -78,10 +87,12 @@
               "Python",
               "Coffee",
               "Incredible at making you feel disappointed 😌"
-            ]
+            ],
+            "excuse": "AI can build almost anything from one sentence now. So what's your excuse?",
+            "excuseHighlight": "So what's your excuse?"
           },
           "contact": {
-            "eyebrow": "03 · Contact",
+            "eyebrow": "04 · Contact",
             "heading": "Drop me a line",
             "sub": "",
             "text": "Got an idea? I'll bring it to life. Got a bad idea? I'll still hear it out.",
@@ -90,7 +101,6 @@
             "links": []
           },
           "footer": "© 2026 Maboox · No koi were harmed in the making of this page.",
-          "showBadge": true,
           "ui": {
             "openProject": "Open project: ",
             "close": "Close · Esc",
@@ -100,6 +110,15 @@
             "tools": "Tools",
             "year": "Year",
             "link": "Link"
+          },
+          "games": {
+            "eyebrow": "01 · Play",
+            "heading": "Free drops to play",
+            "sub": "Why are most of these free? Because AI can build a game from one sentence now, and you still wouldn't. So I built them for you. Go play.",
+            "playLabel": "Play now",
+            "soon": "More games dropping soon",
+            "soonText": "I build them faster than you can finish one. Check back.",
+            "soonColor": "#7affc6"
           }
         },
         "koi": {
@@ -207,6 +226,7 @@
             "Still scrolling? Bold strategy.",
             "I've been swimming in circles all day. Same as your career.",
             "You've been here a while. Hire him or leave, I'm begging you.",
+            "Psst. Free games up top. Even you can't mess that up.",
             "Psst. The good stuff is in Selected Drops.",
             "Don't mind me, just judging you silently.",
             "This page loads faster than your decisions.",
@@ -360,6 +380,21 @@
             "link": "",
             "linkLabel": ""
           }
+        ],
+        "games": [
+          {
+            "title": "Paintwo",
+            "kind": "Multiplayer · Browser",
+            "color": "#e8c15a",
+            "description": "Same famous painting. Blank canvas. Ticking clock. Closest copy wins. Sloppy art forgery for 2 to 8 players, right in your browser.",
+            "tags": [
+              "2–8 players",
+              "No sign-up",
+              "فارسی + English"
+            ],
+            "image": "images/games/paintwo.jpg",
+            "url": "https://www.maboox.com/paintwo/"
+          }
         ]
       };
       (function () {
@@ -489,8 +524,8 @@
         window.__perf = window.__loop;
       })();
     </script>
-    <link rel="stylesheet" href="hark.css" />
-    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="maboox.css" />
+    <link rel="stylesheet" href="maboox-hero.css" />
     <style>
       /* Dark water behind everything; the ink and koi canvas sits on top of it, under the content. */
       /* The water gradient sits on html so the WebGL fluid canvas (z-index -1) paints above it and below all content. */
@@ -514,7 +549,7 @@
       .x-cursor.is-hover .x-cursor__ring { width: var(--cur-hover); height: var(--cur-hover); margin: calc(var(--cur-hover) / -2) 0 0 calc(var(--cur-hover) / -2); border-color: hsl(var(--acc2) 100% 70% / 0.7); }
 
       /* Top nav */
-      .x-nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: rgb(6 17 29 / 0.55); border: 1px solid var(--stroke-primary); backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur); max-width: calc(100% - 2 * var(--gutter)); overflow-x: auto; scrollbar-width: none; }
+      .x-nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: rgb(6 17 29 / 0.55); border: 1px solid var(--stroke-primary); backdrop-filter: var(--mx-blur); -webkit-backdrop-filter: var(--mx-blur); max-width: calc(100% - 2 * var(--gutter)); overflow-x: auto; scrollbar-width: none; }
       .x-nav a { font: var(--type-label); color: var(--text-secondary); text-decoration: none; padding: 0 14px; min-height: var(--tap); display: inline-flex; align-items: center; border-radius: var(--r-pill); white-space: nowrap; transition: color var(--dur-quick), background var(--dur-quick); }
       .x-nav a:hover, .x-nav a.is-active { color: var(--text-primary); background: var(--hover-wash); }
       .x-nav a b { font-weight: var(--weight-regular); font-family: var(--x-mono), monospace; font-size: var(--size-caption); opacity: 0.6; margin-inline-end: 6px; }
@@ -576,6 +611,31 @@
       .x-panel__fade.is-swap { opacity: 0; transform: translateY(6px); }
       @media (max-width: 720px) { .x-panel { grid-template-columns: 1fr; } .x-panel .x-art { min-height: 220px; } }
 
+
+      /* Hero: the games call-to-action stands out from the other buttons */
+      .btn.x-btn-play { background: hsl(var(--acc) 100% 78%); color: #03070d; font-weight: var(--weight-medium); box-shadow: 0 0 0 0 hsl(var(--acc) 100% 70% / 0.5); animation: x-pulse 2.6s var(--ease-out) infinite; }
+      .btn.x-btn-play:hover { box-shadow: 0 0 0 6px hsl(var(--acc) 100% 70% / 0.18); }
+      @keyframes x-pulse { 0% { box-shadow: 0 0 0 0 hsl(var(--acc) 100% 70% / 0.45); } 70% { box-shadow: 0 0 0 12px hsl(var(--acc) 100% 70% / 0); } 100% { box-shadow: 0 0 0 0 hsl(var(--acc) 100% 70% / 0); } }
+
+      /* Games: cards that open the game on GitHub Pages */
+      .x-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+      .x-game { text-decoration: none; color: inherit; cursor: pointer; }
+      .x-game .x-art { aspect-ratio: 16 / 10; }
+      .x-game .x-art > img { transition: transform 600ms var(--ease-out); }
+      .x-game:hover .x-art > img { transform: scale(1.04); }
+      .x-game__desc { font: var(--type-small); color: var(--text-secondary); }
+      .x-game__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+      .x-game__tags span { font: var(--type-caption); font-family: var(--x-mono), monospace; color: hsl(var(--h) 100% 82%); border: 1px solid hsl(var(--h) 100% 70% / 0.3); border-radius: var(--r-pill); padding: 2px 8px; }
+      .x-game__play { justify-self: start; margin-top: 8px; font: var(--type-label); color: #03070d; background: hsl(var(--h) 100% 75%); border-radius: var(--r-pill); padding: 6px 14px; }
+      .x-game--soon { cursor: default; border-style: dashed; }
+      .x-game--soon .x-art { display: grid; place-items: center; }
+      .x-game--soon .x-art::after { content: none; }
+      .x-game--soon .x-soon-mark { position: relative; z-index: 1; font: 400 44px/1 var(--x-head-font), var(--sans); color: hsl(var(--h) 100% 85% / 0.7); }
+
+      /* About: the one-line challenge */
+      .x-excuse { font: 400 clamp(22px, 3.2vw, 38px)/1.1 var(--x-head-font), var(--sans); text-transform: uppercase; color: var(--x-head-color); margin: 28px 0 0; max-width: 22ch; }
+      .x-excuse span { color: hsl(var(--acc) 100% 78%); }
+
       /* About: one-line arc and a row of tool pills */
       .x-arc { font: var(--type-small); font-family: var(--x-mono), monospace; color: var(--text-secondary); margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
       .x-arc span { color: var(--text-primary); }
@@ -608,6 +668,14 @@
         </section>
 
 
+        <section class="section" id="games" data-nav="Games">
+          <div class="head">
+            <p class="head__eyebrow"></p>
+            <h2 class="x-display"></h2>
+          </div>
+          <div class="x-games" id="x-games"></div>
+        </section>
+
         <section class="section" id="work" data-nav="Work">
           <div class="head">
             <p class="head__eyebrow"></p>
@@ -622,6 +690,7 @@
             <h2 class="x-display"></h2>
           </div>
           <div class="prose" id="t-about"></div>
+          <p class="x-excuse" id="t-excuse"></p>
           <p class="x-arc" id="t-timeline"></p>
           <p class="x-tools" id="t-tools"></p>
         </section>
@@ -639,7 +708,6 @@
       <footer class="foot">
         <p id="t-footer"></p>
         <nav aria-label="Back to sections" data-auto></nav>
-        <a class="badge" id="t-badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
       </footer>
     </div>
 
@@ -696,7 +764,7 @@
         setText($("t-sub"), T.sub);
         (T.buttons || []).forEach(function (b) {
           if (!b || !b.label) return;
-          var a = document.createElement("a"); a.className = "btn"; a.href = href(b.href); a.textContent = b.label; external(a);
+          var a = document.createElement("a"); a.className = "btn" + (b.style === "play" || b.href === "#games" ? " x-btn-play" : ""); a.href = href(b.href); a.textContent = b.label; external(a);
           $("t-buttons").appendChild(a); $("t-buttons").appendChild(document.createTextNode("\n"));
         });
         setText($("t-hint"), T.hint); if (!T.hint) $("t-hint").style.display = "none";
@@ -709,13 +777,53 @@
           setText(sec.querySelector(".head h2"), s.heading);
           if (s.sub) { var p = document.createElement("p"); p.className = "head__sub"; p.textContent = s.sub; sec.querySelector(".head").appendChild(p); }
         }
-        head("work", T.work); head("about", T.about); head("contact", T.contact);
+        head("games", T.games); head("work", T.work); head("about", T.about); head("contact", T.contact);
+
+        /* games: each card opens the game (GitHub Pages) in a new tab */
+        (function () {
+          var G = (C.games || []).filter(function (g) { return g && g.title; }), box = $("x-games"), gt = T.games || {};
+          var hueOf = window.__cu.hue;
+          G.forEach(function (g, i) {
+            var a = document.createElement(g.url ? "a" : "div");
+            a.className = "x-tile x-game";
+            if (g.url) { a.href = g.url; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", (gt.playLabel || "Play") + ": " + g.title); }
+            var h = hueOf(g.color || "#00d5ff"); a.style.setProperty("--h", h);
+            var art = document.createElement("div"); art.className = "x-art"; art.style.setProperty("--h", h); art.setAttribute("data-num", pad(i + 1));
+            if (g.image) { art.classList.add("has-img"); var im = document.createElement("img"); im.src = g.image; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; art.appendChild(im); }
+            var body = document.createElement("div"); body.className = "x-tile__body";
+            var num = document.createElement("span"); num.className = "x-tile__num"; num.textContent = pad(i + 1) + (g.kind ? " · " + g.kind : "");
+            var t = document.createElement("span"); t.className = "x-tile__title"; t.textContent = g.title;
+            body.appendChild(num); body.appendChild(t);
+            if (g.description) { var d = document.createElement("span"); d.className = "x-game__desc"; d.textContent = g.description; body.appendChild(d); }
+            if (g.tags && g.tags.length) { var tg = document.createElement("span"); tg.className = "x-game__tags"; g.tags.forEach(function (x) { var s = document.createElement("span"); s.textContent = x; tg.appendChild(s); }); body.appendChild(tg); }
+            if (g.url) { var pl = document.createElement("span"); pl.className = "x-game__play"; pl.textContent = "▶ " + (gt.playLabel || "Play"); body.appendChild(pl); }
+            var gl = document.createElement("span"); gl.className = "x-tile__glare";
+            a.appendChild(art); a.appendChild(body); a.appendChild(gl); box.appendChild(a);
+          });
+          if (gt.soon) {
+            var s = document.createElement("div"); s.className = "x-tile x-game x-game--soon"; s.style.setProperty("--h", hueOf(gt.soonColor || "#7affc6"));
+            var sa = document.createElement("div"); sa.className = "x-art"; sa.style.setProperty("--h", hueOf(gt.soonColor || "#7affc6"));
+            var sm = document.createElement("span"); sm.className = "x-soon-mark"; sm.textContent = "+"; sa.appendChild(sm);
+            var sb = document.createElement("div"); sb.className = "x-tile__body";
+            var st = document.createElement("span"); st.className = "x-tile__title"; st.textContent = gt.soon;
+            sb.appendChild(st);
+            if (gt.soonText) { var sd = document.createElement("span"); sd.className = "x-game__desc"; sd.textContent = gt.soonText; sb.appendChild(sd); }
+            s.appendChild(sa); s.appendChild(sb); box.appendChild(s);
+          }
+          if (!box.children.length) $("games").style.display = "none";
+        })();
 
         /* about: blank lines split paragraphs */
         String(T.about.paragraph || "").split(/\n\s*\n/).forEach(function (t) {
           if (!t.trim()) return;
           var p = document.createElement("p"); p.textContent = t.trim(); $("t-about").appendChild(p);
         });
+        var ex = $("t-excuse");
+        if (T.about.excuse) {
+          var exT = String(T.about.excuse), exH = T.about.excuseHighlight ? String(T.about.excuseHighlight) : "", at = exH ? exT.lastIndexOf(exH) : -1;
+          if (at >= 0) { ex.appendChild(document.createTextNode(exT.slice(0, at))); var es = document.createElement("span"); es.textContent = exH; ex.appendChild(es); ex.appendChild(document.createTextNode(exT.slice(at + exH.length))); }
+          else ex.textContent = exT;
+        } else ex.style.display = "none";
         var tl = $("t-timeline");
         (T.about.timeline || []).forEach(function (t, i) {
           if (i) tl.appendChild(document.createTextNode(" → "));
@@ -741,11 +849,10 @@
 
         /* footer and overlay labels */
         setText($("t-footer"), T.footer);
-        if (!T.showBadge) $("t-badge").style.display = "none";
         setText($("x-p-close"), T.ui.close); setText($("x-p-prev"), T.ui.prev); setText($("x-p-next"), T.ui.next);
       })();
     </script>
-    <script src="hark.js"></script>
+    <script src="maboox.js"></script>
     <script>
       /* This page is always dark water. */
       document.documentElement.setAttribute("data-theme", "dark");
