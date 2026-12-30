@@ -399,6 +399,45 @@ window.SITE_CONFIG = {
       ],
       "image": "images/games/paintwo.jpg",
       "url": "https://www.maboox.com/paintwo/"
+    },
+    {
+      "title": "Rangbaz · رنگ‌باز",
+      "kind": "Daily · Multiplayer",
+      "color": "#e8615a",
+      "description": "Pour it, swirl it, nail the colour. A daily paint-mixing game where paint behaves like real pigment, plus a live arena where everyone online mixes the same colour at once.",
+      "tags": [
+        "Daily challenge",
+        "Live arena",
+        "فارسی + English"
+      ],
+      "image": "images/games/rangbaz.jpg",
+      "url": "https://www.maboox.com/rangbaz-paint-swirl/"
+    },
+    {
+      "title": "Tower Rise · برج‌آوران",
+      "kind": "Castle defense · P2P",
+      "color": "#5bbf4a",
+      "description": "Grow a wooden tower into a stone castle, hire 16 heroes and hold off 12 kinds of monsters and their bosses. Duel a friend online, or team up against one giant boss.",
+      "tags": [
+        "16 heroes",
+        "1v1 duel",
+        "No ads"
+      ],
+      "image": "images/games/tower-rise.jpg",
+      "url": "https://www.maboox.com/tower-rise/"
+    },
+    {
+      "title": "BeatNova · بیت‌نوا",
+      "kind": "Rhythm · Multiplayer",
+      "color": "#e8b520",
+      "description": "Tap the tiles on the beat, with built-in tracks, YouTube songs or your own music. Play solo, with two players on one device, or online with up to 8.",
+      "tags": [
+        "Your own music",
+        "Up to 8 players",
+        "فارسی + English"
+      ],
+      "image": "images/games/beatnova.jpg",
+      "url": "https://www.maboox.com/beatnova/"
     }
   ]
 };
