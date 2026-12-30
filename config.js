@@ -477,6 +477,32 @@ window.SITE_CONFIG = {
       ],
       "image": "images/games/orbit-frontier.jpg",
       "url": "https://www.maboox.com/orbit-frontier/"
+    },
+    {
+      "title": "Boresh · برش",
+      "kind": "3D puzzle · Daily",
+      "color": "#e85a5a",
+      "description": "One perfect cut, every day. Spin a 3D object, draw one straight line and slice off exactly the share asked for. Real volume maths, and a live arena where everyone cuts the same thing.",
+      "tags": [
+        "Daily challenge",
+        "Live arena",
+        "فارسی + English"
+      ],
+      "image": "images/games/boresh.jpg",
+      "url": "https://www.maboox.com/boresh-perfect-cut/"
+    },
+    {
+      "title": "BeatBloom",
+      "kind": "Music studio · Browser",
+      "color": "#ff914d",
+      "description": "A little music studio in your browser. Sketch a beat, play pads, piano or guitar, record your voice and export a WAV. No account, no tracking, nothing uploaded.",
+      "tags": [
+        "Beats + voice",
+        "WAV export",
+        "English + فارسی"
+      ],
+      "image": "images/games/beatbloom.jpg",
+      "url": "https://www.maboox.com/BeatBloom/"
     }
   ]
 };
