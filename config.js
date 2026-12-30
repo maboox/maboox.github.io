@@ -438,6 +438,45 @@ window.SITE_CONFIG = {
       ],
       "image": "images/games/beatnova.jpg",
       "url": "https://www.maboox.com/beatnova/"
+    },
+    {
+      "title": "SkyFlee · موشک‌گریز",
+      "kind": "Arcade · P2P battle",
+      "color": "#3fd0c0",
+      "description": "Your plane never stops, you only steer. Dodge homing missiles and trick them into blowing each other up. 12 planes, 6 power-ups, daily challenge and online battles.",
+      "tags": [
+        "Daily challenge",
+        "Online battle",
+        "فارسی + English"
+      ],
+      "image": "images/games/skyflee.jpg",
+      "url": "https://www.maboox.com/skyflee/"
+    },
+    {
+      "title": "Mr Trigger · آقای ماشه",
+      "kind": "Shooter · P2P duel",
+      "color": "#f2c94c",
+      "description": "One tap, one shot. Climb the stairs, land headshots for combos, and take down 8 bosses on the blacklist. 12 guns, 17 characters, online duels for 2 to 4.",
+      "tags": [
+        "8 bosses",
+        "12 guns",
+        "No ads"
+      ],
+      "image": "images/games/mrtrigger.jpg",
+      "url": "https://www.maboox.com/mrtrigger/"
+    },
+    {
+      "title": "Orbit Frontier · مرز مدار",
+      "kind": "Rocket · Live races",
+      "color": "#ff6b4a",
+      "description": "Launch, burn, drop each stage at the perfect moment and dodge everything between you and orbit. Race friends live, with no server in between.",
+      "tags": [
+        "Perfect-timing combos",
+        "Live races",
+        "فارسی + English"
+      ],
+      "image": "images/games/orbit-frontier.jpg",
+      "url": "https://www.maboox.com/orbit-frontier/"
     }
   ]
 };
